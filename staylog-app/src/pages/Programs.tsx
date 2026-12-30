@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import dayjs from "dayjs";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { useStaylog } from "../store/staylog";
 import WalletCard from "../components/WalletCard";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -93,9 +94,16 @@ export default function Programs() {
           </div>
         </div>
         <div className="head-actions">
-          <button className="btn btn-primary" onClick={openNew}>
-            <IconPlus width={14} height={14} /> 添加计划
-          </button>
+          <GlassButton
+            material="tinted"
+            size="md"
+            icon={<IconPlus width={15} height={15} />}
+            iconPosition="start"
+            className="bg-[var(--gold)] font-semibold text-[#16120a]"
+            onClick={openNew}
+          >
+            添加计划
+          </GlassButton>
         </div>
       </div>
 
@@ -103,7 +111,6 @@ export default function Programs() {
         <section style={{ marginBottom: 26 }}>
           <div className="sec-head">
             <h2 className="serif">到期提醒</h2>
-            <span className="en">EXPIRING</span>
             <div className="rule" />
           </div>
           <div className="expiry-list">
@@ -125,21 +132,33 @@ export default function Programs() {
           <h2 className="serif">还没有添加常旅客计划</h2>
           <p>添加希尔顿、华住等会籍后，每次录入住宿都会自动累计定级进度。</p>
           <div className="row">
-            <button className="btn btn-primary" onClick={openNew}>
-              <IconPlus width={14} height={14} /> 添加计划
-            </button>
+            <GlassButton
+              material="tinted"
+              size="md"
+              icon={<IconPlus width={15} height={15} />}
+              iconPosition="start"
+              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              onClick={openNew}
+            >
+              添加计划
+            </GlassButton>
           </div>
         </div>
       ) : activeMembership ? (
         /* ===== 单卡聚焦抽发展开态 ===== */
         <div className="apple-wallet-focus-view">
           <div className="aw-focus-top-bar">
-            <button className="aw-back-btn" onClick={() => setActiveId(null)}>
-              ‹ 全部卡包 ({memberships.length})
-            </button>
-            <button className="btn-done" onClick={() => setActiveId(null)}>
+            <GlassButton size="md" onClick={() => setActiveId(null)}>
+              ‹ 全部卡包（{memberships.length}）
+            </GlassButton>
+            <GlassButton
+              material="tinted"
+              size="md"
+              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              onClick={() => setActiveId(null)}
+            >
               完成
-            </button>
+            </GlassButton>
           </div>
 
           <WalletCard

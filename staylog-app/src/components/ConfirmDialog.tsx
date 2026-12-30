@@ -1,4 +1,11 @@
-import { useEffect, useRef } from "react";
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+} from "@/components/liquid-glass/glass-dialog";
 
 interface Props {
   open: boolean;
@@ -11,26 +18,31 @@ interface Props {
 }
 
 export default function ConfirmDialog({
-  open, title, body, confirmLabel = "确认", danger = false, onConfirm, onCancel,
+  open,
+  title,
+  body,
+  confirmLabel = "确认",
+  onConfirm,
+  onCancel,
 }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
-
   return (
-    <dialog className="confirm" ref={ref} onCancel={onCancel}>
-      <h3>{title}</h3>
-      <p>{body}</p>
-      <div className="row">
-        <button className="btn" onClick={onCancel}>取消</button>
-        <button className={`btn ${danger ? "btn-danger" : "btn-primary"}`} onClick={onConfirm}>
-          {confirmLabel}
-        </button>
-      </div>
-    </dialog>
+    <GlassDialog
+      alert
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onCancel();
+      }}
+    >
+      <GlassDialogContent>
+        <GlassDialogTitle>{title}</GlassDialogTitle>
+        {body && <GlassDialogDescription>{body}</GlassDialogDescription>}
+        <GlassDialogFooter>
+          <GlassDialogClose onClick={onCancel}>取消</GlassDialogClose>
+          <GlassDialogClose variant="solid" onClick={onConfirm}>
+            {confirmLabel}
+          </GlassDialogClose>
+        </GlassDialogFooter>
+      </GlassDialogContent>
+    </GlassDialog>
   );
 }

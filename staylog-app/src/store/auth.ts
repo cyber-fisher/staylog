@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { Session } from "@supabase/supabase-js";
-import { supabase } from "../lib/supabase";
+import { isLocalMode, supabase } from "../lib/supabase";
 import { fetchProfile, flush, clearOutbox } from "../lib/sync";
 
 export type Role = "admin" | "user";
@@ -13,6 +13,10 @@ export interface Profile {
 
 type Status = "loading" | "authed" | "anon";
 
+export const LOCAL_USER_ID = "local-dev-user";
+const LOCAL_AUTH_KEY = "staylog-local-auth";
+const LOCAL_NAME_KEY = "staylog-local-username";
+
 interface AuthState {
   session: Session | null;
   profile: Profile | null;
@@ -24,6 +28,8 @@ interface AuthState {
   login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   /** 发送密码重置邮件（重置链接跳回本站原点） */
   resetPassword: (email: string) => Promise<{ ok: boolean; error?: string }>;
+  /** 纯本地调试模式直接进入 */
+  enterLocalMode: (username?: string) => void;
   logout: () => Promise<void>;
 }
 
@@ -51,6 +57,21 @@ export const useAuth = create<AuthState>()((set) => ({
     if (subscribed) return;
     subscribed = true;
 
+    if (isLocalMode || !supabase) {
+      const state = localStorage.getItem(LOCAL_AUTH_KEY);
+      if (state === "anon") {
+        set({ session: null, profile: null, status: "anon" });
+      } else {
+        const storedName = localStorage.getItem(LOCAL_NAME_KEY)?.trim() || "本地调试";
+        set({
+          session: null,
+          profile: { id: LOCAL_USER_ID, username: storedName, role: "admin" },
+          status: "authed",
+        });
+      }
+      return;
+    }
+
     supabase.auth.getSession().then(async ({ data }) => {
       const session = data.session;
       if (session) {
@@ -71,7 +92,30 @@ export const useAuth = create<AuthState>()((set) => ({
     });
   },
 
+  enterLocalMode: (username) => {
+    if (!isLocalMode) return;
+    const name = username?.trim() || localStorage.getItem(LOCAL_NAME_KEY)?.trim() || "本地调试";
+    localStorage.setItem(LOCAL_AUTH_KEY, "authed");
+    localStorage.setItem(LOCAL_NAME_KEY, name);
+    set({
+      session: null,
+      profile: { id: LOCAL_USER_ID, username: name, role: "admin" },
+      status: "authed",
+    });
+  },
+
   register: async (email, password) => {
+    if (isLocalMode || !supabase) {
+      const name = email.trim().split("@")[0] || "本地调试";
+      localStorage.setItem(LOCAL_AUTH_KEY, "authed");
+      localStorage.setItem(LOCAL_NAME_KEY, name);
+      set({
+        session: null,
+        profile: { id: LOCAL_USER_ID, username: name, role: "admin" },
+        status: "authed",
+      });
+      return { ok: true };
+    }
     const username = email.trim().split("@")[0] || email.trim();
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
@@ -84,12 +128,26 @@ export const useAuth = create<AuthState>()((set) => ({
   },
 
   login: async (email, password) => {
+    if (isLocalMode || !supabase) {
+      const name = email.trim().split("@")[0] || "本地调试";
+      localStorage.setItem(LOCAL_AUTH_KEY, "authed");
+      localStorage.setItem(LOCAL_NAME_KEY, name);
+      set({
+        session: null,
+        profile: { id: LOCAL_USER_ID, username: name, role: "admin" },
+        status: "authed",
+      });
+      return { ok: true };
+    }
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (error) return { ok: false, error: zhAuthError(error.message) };
     return { ok: true };
   },
 
   resetPassword: async (email) => {
+    if (isLocalMode || !supabase) {
+      return { ok: true };
+    }
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: window.location.origin,
     });
@@ -98,6 +156,12 @@ export const useAuth = create<AuthState>()((set) => ({
   },
 
   logout: async () => {
+    if (isLocalMode || !supabase) {
+      clearOutbox();
+      localStorage.setItem(LOCAL_AUTH_KEY, "anon");
+      set({ session: null, profile: null, status: "anon" });
+      return;
+    }
     // 登出前趁 session 仍有效，尽力把待同步写入推上云；再清 outbox，
     // 避免残留 op 携旧 user_id 在下一个会话被 RLS 拒、无限重试卡队。
     try {

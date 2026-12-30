@@ -1,3 +1,4 @@
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { useStaylog } from "../store/staylog";
 import { IconBed, IconClipboard, IconPlus, IconSparkle } from "./Icons";
 
@@ -14,20 +15,37 @@ export default function EmptyState({ onAdd, onImport }: Props) {
       <div className="art"><IconBed width={40} height={40} /></div>
       <h2 className="serif">开始记录你的第一晚</h2>
       <p>宿迹会把每一次入住变成足迹：自动累计常旅客定级进度、在地图上点亮城市、生成年度住宿总结。</p>
-      <div className="row">
+      <div className="row flex-wrap justify-center gap-2.5">
         {onAdd && (
-          <button className="btn btn-primary" onClick={onAdd}>
-            <IconPlus width={14} height={14} /> 新增住宿记录
-          </button>
+          <GlassButton
+            material="tinted"
+            size="md"
+            icon={<IconPlus width={15} height={15} />}
+            iconPosition="start"
+            className="bg-[var(--gold)] font-semibold text-[#16120a]"
+            onClick={onAdd}
+          >
+            新增住宿记录
+          </GlassButton>
         )}
         {onImport && (
-          <button className="btn" onClick={onImport}>
-            <IconClipboard width={14} height={14} /> 粘贴订单文本导入
-          </button>
+          <GlassButton
+            size="md"
+            icon={<IconClipboard width={15} height={15} />}
+            iconPosition="start"
+            onClick={onImport}
+          >
+            粘贴订单文本导入
+          </GlassButton>
         )}
-        <button className="btn" onClick={loadDemo}>
-          <IconSparkle width={14} height={14} /> 载入演示数据看看效果
-        </button>
+        <GlassButton
+          size="md"
+          icon={<IconSparkle width={15} height={15} />}
+          iconPosition="start"
+          onClick={loadDemo}
+        >
+          载入演示数据
+        </GlassButton>
       </div>
     </div>
   );

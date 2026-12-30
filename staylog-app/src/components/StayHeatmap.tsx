@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import dayjs from "dayjs";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import type { Stay } from "../types";
 import { dailyOccupancy, longestGap, longestStreak, yearsWithData } from "../lib/stats";
 
@@ -73,12 +74,24 @@ export default function StayHeatmap({ stays, year, onYearChange }: Props) {
   return (
     <div className="card heatmap-card">
       <div className="hm-head">
-        <div className="t">住宿热力日历</div>
-        <select value={year} onChange={(e) => onYearChange(Number(e.target.value))} aria-label="选择年份">
-          {years.map((y) => (
-            <option key={y} value={y}>{y} 年</option>
-          ))}
-        </select>
+        <div className="t" style={{ fontSize: "var(--text-sm)", letterSpacing: "0.02em" }}>
+          住宿热力日历
+        </div>
+        {years.length <= 5 ? (
+          <GlassTabs
+            aria-label="选择年份"
+            size="sm"
+            value={String(year)}
+            onValueChange={(v) => onYearChange(Number(v))}
+            options={years.map((y) => ({ value: String(y), label: `${y}` }))}
+          />
+        ) : (
+          <select value={year} onChange={(e) => onYearChange(Number(e.target.value))} aria-label="选择年份">
+            {years.map((y) => (
+              <option key={y} value={y}>{y} 年</option>
+            ))}
+          </select>
+        )}
       </div>
 
       {/* 窄屏横向滚动，不撑破页面 */}

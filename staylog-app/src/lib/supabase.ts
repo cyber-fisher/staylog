@@ -8,20 +8,25 @@ import { createClient } from "@supabase/supabase-js";
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-if (!url || !anonKey) {
+export const isLocalMode =
+  import.meta.env.VITE_LOCAL_MODE === "true" || (!url && !anonKey && import.meta.env.DEV);
+
+if (!isLocalMode && (!url || !anonKey)) {
   throw new Error(
     "缺少 Supabase 环境变量。请在 staylog-app/.env.local 配置 " +
-      "VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY（Vercel 上在项目环境变量里配），然后重启/重新部署。"
+      "VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY（或设置 VITE_LOCAL_MODE=true 启用纯本地调试模式），然后重启/重新部署。"
   );
 }
 
-export const supabase = createClient(url, anonKey, {
-  auth: {
-    persistSession: true, // session 存 localStorage，刷新免登录
-    autoRefreshToken: true, // 自动续期
-    detectSessionInUrl: false, // 非 OAuth 回调场景，关掉省事
-  },
-});
+export const supabase = isLocalMode
+  ? null
+  : createClient(url!, anonKey!, {
+      auth: {
+        persistSession: true, // session 存 localStorage，刷新免登录
+        autoRefreshToken: true, // 自动续期
+        detectSessionInUrl: false, // 非 OAuth 回调场景，关掉省事
+      },
+    });
 
 /** 云端数据表行类型（snake_case，与数据库一致）。 */
 export interface StayRow {

@@ -2,30 +2,42 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { GlassCounter } from "@/components/liquid-glass/glass-counter";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass/glass-button-group";
 import { useStaylog } from "../store/staylog";
-import { aggregateCities, aggregateHotels, distanceKm, totalTravelKm, type HotelAgg } from "../lib/stats";
+import {
+  aggregateCities,
+  aggregateHotels,
+  distanceKm,
+  totalTravelKm,
+  type HotelAgg,
+} from "../lib/stats";
 import { inChina, wgs84ToGcj02 } from "../lib/amap";
 import { geocodeCity } from "../lib/geocode";
 import { GROUP_META, type LoyaltyGroup } from "../types";
 import EmptyState from "../components/EmptyState";
+import { IconPlus } from "../components/Icons";
 
-// 单一高德栅格底图（style=7 街道图，GCJ-02，中文地名，国内极快）。
-// 标记坐标统一 WGS-84 存库，显示时 wgs84ToGcj02 投到高德底图（境外为恒等变换）。
 const AMAP_TILES = [1, 2, 3, 4].map(
-  (n) => `https://webrd0${n}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}`
+  (n) =>
+    `https://webrd0${n}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}`
 );
 
-// 中国核心视野（经度 108.5°E，纬度 33.5°N，完美居中东部与中西部各主要城市）
 const CHINA_CENTER: [number, number] = [108.5, 33.5];
 const CHINA_ZOOM = 4.5;
 
-// 集团配色（与 src/styles/tokens.css 的 --hilton 等保持同步）。
 const GROUP_HEX: Record<LoyaltyGroup, string> = {
-  hilton: "#3f76d4",
-  huazhu: "#d97544",
-  other: "#c9a24b", // 香槟金 --gold
+  hilton: "#4b86e8",
+  huazhu: "#e6814e",
+  other: "#d6b25e",
 };
-const BRASS = "#c9a24b";
+const BRASS = "#d6b25e";
 
 function buildStyle(): maplibregl.StyleSpecification {
   return {
@@ -45,7 +57,7 @@ function buildStyle(): maplibregl.StyleSpecification {
         id: "bg",
         type: "background",
         paint: {
-          "background-color": "#e8e5de", // 与高德陆地底色契合的淡暖灰底色，避免白屏
+          "background-color": "#e5e9ef",
         },
       },
       { id: "amap", type: "raster", source: "amap" },
@@ -54,30 +66,61 @@ function buildStyle(): maplibregl.StyleSpecification {
 }
 
 function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+  return s.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
+  );
 }
 
-// 高德 geocode 只对中国有效——只补全境内酒店（含港澳台）。country 含"中国"或为空即视为境内。
 function isDomestic(country: string | undefined): boolean {
   if (!country) return true;
   return country.includes("中国") || country.includes("中华人民共和国");
 }
 
-// 现代化发光足迹微气泡标记 HTML
 function markerHtml(h: HotelAgg, color: string): string {
   const nightText = h.nights > 1 ? `${h.nights}晚` : h.visits > 1 ? `${h.visits}次` : "";
   return (
     `<div class="map-footprint-marker" style="--marker-color:${color}">` +
-      `<div class="mfm-glow"></div>` +
-      `<div class="mfm-core ${nightText ? "has-text" : "is-dot"}">` +
-        `<span class="mfm-dot"></span>` +
-        (nightText ? `<span class="mfm-label mono">${nightText}</span>` : "") +
-      `</div>` +
-      `<div class="mfm-hover-card">` +
-        `<span class="mhc-name">${escapeHtml(h.hotelName)}</span>` +
-        `<span class="mhc-meta">${escapeHtml(h.city)} · ${h.nights}晚</span>` +
-      `</div>` +
+    `<div class="mfm-glow"></div>` +
+    `<div class="mfm-core ${nightText ? "has-text" : "is-dot"}">` +
+    `<span class="mfm-dot"></span>` +
+    (nightText ? `<span class="mfm-label mono">${nightText}</span>` : "") +
+    `</div>` +
+    `<div class="mfm-hover-card">` +
+    `<span class="mhc-name">${escapeHtml(h.hotelName)}</span>` +
+    `<span class="mhc-meta">${escapeHtml(h.city)} · ${h.nights}晚</span>` +
+    `</div>` +
     `</div>`
+  );
+}
+
+function IconMinus() {
+  return (
+    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round">
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+function IconFit() {
+  return (
+    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+      <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+      <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+      <circle cx="12" cy="12" r="2.5" />
+    </svg>
+  );
+}
+
+function IconLayers() {
+  return (
+    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 12 9 5 9-5" />
+      <path d="m3 16 9 5 9-5" />
+    </svg>
   );
 }
 
@@ -99,14 +142,11 @@ export default function MapPage() {
   const located = cities.filter((c) => c.lat != null);
 
   const [activeCity, setActiveCity] = useState<string | null>(null);
-  // 存量数据自动补全定位的进度提示（{done,total}），完成后清空
   const [geocoding, setGeocoding] = useState<{ done: number; total: number } | null>(null);
-  // 侧边栏：城市搜索关键字 + 排序方式（晚数 / 名称）+ 图例展开
   const [cityQuery, setCityQuery] = useState("");
   const [citySort, setCitySort] = useState<"nights" | "name">("nights");
   const [legendOpen, setLegendOpen] = useState(false);
   const backfillRan = useRef(false);
-  // 是否已把视野框到酒店点（避免数据多次到达时反复抢镜）
   const didFit = useRef(false);
 
   const homeBase = located[0];
@@ -120,7 +160,6 @@ export default function MapPage() {
     return best;
   }, [located, homeBase]);
 
-  // 侧边栏城市列表：先按关键字过滤，再按当前排序方式排序（晚数降序 / 名称升序）
   const shownCities = useMemo(() => {
     const q = cityQuery.trim().toLowerCase();
     const filtered = q ? cities.filter((c) => c.city.toLowerCase().includes(q)) : cities;
@@ -130,17 +169,14 @@ export default function MapPage() {
     return sorted;
   }, [cities, cityQuery, citySort]);
 
-  // 未定位城市数量（提示用户去补全城市名以自动定位）
   const unlocatedCount = useMemo(() => cities.filter((c) => c.lat == null).length, [cities]);
-  // 累计旅行里程（以最常入住城市为基点的单程大圆距离之和）
   const travelKm = useMemo(() => totalTravelKm(cities), [cities]);
+  const countryCount = useMemo(() => new Set(stays.map((s) => s.country)).size, [stays]);
 
-  // WGS-84 → 高德显示坐标（境外恒等，境内对齐高德底图）
   function project(lng: number, lat: number): [number, number] {
     return wgs84ToGcj02(lng, lat);
   }
 
-  // 点标记 → 弹卡片（复用现有 popup 样式 + 容器事件委托跳转）
   function openHotelPopup(map: maplibregl.Map, h: HotelAgg) {
     const meta = GROUP_META[h.group as LoyaltyGroup] || GROUP_META.other;
     const rating = h.avgRating != null ? ` · ★ ${h.avgRating}` : "";
@@ -157,7 +193,6 @@ export default function MapPage() {
       .addTo(map);
   }
 
-  // 用现代化发光足迹微气泡重建全部标记
   function syncMarkers() {
     const map = mapRef.current;
     if (!map) return;
@@ -171,7 +206,10 @@ export default function MapPage() {
         ev.stopPropagation();
         openHotelPopup(map, h);
       });
-      const marker = new maplibregl.Marker({ element: el.firstElementChild as HTMLElement, anchor: "center" })
+      const marker = new maplibregl.Marker({
+        element: el.firstElementChild as HTMLElement,
+        anchor: "center",
+      })
         .setLngLat(project(h.lng!, h.lat!))
         .addTo(map);
       markersRef.current.push(marker);
@@ -189,17 +227,14 @@ export default function MapPage() {
       maxZoom: 18,
       attributionControl: { compact: true },
     });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     mapRef.current = map;
 
-    // DOM 标记可在建图后立即添加，无需等 'load'
     syncMarkers();
     if (hotelsRef.current.length > 0) {
       didFit.current = true;
       fitToHotels(0);
     }
 
-    // popup 里的"查看入住记录"按钮在 React 树外，用容器事件委托桥接到路由
     const container = map.getContainer();
     const onDelegatedClick = (e: MouseEvent) => {
       const btn = (e.target as HTMLElement).closest("[data-hotel]") as HTMLElement | null;
@@ -217,7 +252,6 @@ export default function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stays.length === 0]);
 
-  // 酒店数据变化（含存量补全逐个落坐标）→ 重建图钉；首次拿到点时框景。
   useEffect(() => {
     if (!mapRef.current) return;
     syncMarkers();
@@ -228,11 +262,11 @@ export default function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hotels]);
 
-  // 存量数据自动补全：旧记录（Nominatim 时代手填城市）缺坐标 → 逐个高德补全并写回云端。
-  // 只处理"有城市名、境内、缺坐标"的记录；每会话跑一次，串行 + 间隔防限频。
   useEffect(() => {
     if (backfillRan.current) return;
-    const pending = stays.filter((s) => s.lat == null && s.city?.trim() && isDomestic(s.country));
+    const pending = stays.filter(
+      (s) => s.lat == null && s.city?.trim() && isDomestic(s.country)
+    );
     if (pending.length === 0) return;
     backfillRan.current = true;
 
@@ -259,26 +293,23 @@ export default function MapPage() {
 
   function flyToCity(city: string, lat: number, lng: number) {
     setActiveCity(city);
-    mapRef.current?.flyTo({ center: project(lng, lat), zoom: 10, duration: 1600 });
+    mapRef.current?.flyTo({ center: project(lng, lat), zoom: 10, duration: 1400 });
   }
 
-  // 默认自适应国内足迹范围；无国内点时聚焦中国全境中心
   function fitToHotels(duration: number) {
     const map = mapRef.current;
     if (!map) return;
-    // 优先框出中国境内所有足迹点，避免被个别海外点（如迪拜、纽约）把全景强行拉到荒漠/中亚
     const domestic = hotelsRef.current.filter((h) => inChina(h.lng!, h.lat!));
     if (domestic.length > 1) {
       const bounds = new maplibregl.LngLatBounds();
       domestic.forEach((x) => bounds.extend(project(x.lng!, x.lat!)));
-      map.fitBounds(bounds, { padding: 60, minZoom: 4, maxZoom: 8, duration });
+      map.fitBounds(bounds, { padding: 72, minZoom: 4, maxZoom: 8, duration });
     } else if (domestic.length === 1) {
       map.flyTo({ center: project(domestic[0].lng!, domestic[0].lat!), zoom: 9, duration });
     } else if (hotelsRef.current.length > 0) {
-      // 纯海外用户：框出全部点
       const bounds = new maplibregl.LngLatBounds();
       hotelsRef.current.forEach((x) => bounds.extend(project(x.lng!, x.lat!)));
-      map.fitBounds(bounds, { padding: 60, minZoom: 2, maxZoom: 8, duration });
+      map.fitBounds(bounds, { padding: 72, minZoom: 2, maxZoom: 8, duration });
     } else {
       map.flyTo({ center: CHINA_CENTER, zoom: CHINA_ZOOM, duration });
     }
@@ -292,77 +323,175 @@ export default function MapPage() {
   if (stays.length === 0) {
     return (
       <main className="page">
-        <div className="page-head"><h1 className="serif">足迹地图</h1></div>
+        <div className="page-head">
+          <h1 className="serif">足迹地图</h1>
+        </div>
         <EmptyState />
       </main>
     );
   }
 
   return (
-    <div className="page-full">
+    <main className="page-full">
       <div className="map-layout">
         <aside className="map-side">
           <div className="map-side-head">
             <h2 className="serif">城市足迹</h2>
-            <div className="map-sort">
-              <button type="button" className={citySort === "nights" ? "on" : ""}
-                onClick={() => setCitySort("nights")}>按晚数</button>
-              <button type="button" className={citySort === "name" ? "on" : ""}
-                onClick={() => setCitySort("name")}>按名称</button>
-            </div>
+            <GlassTabs
+              aria-label="城市排序"
+              size="sm"
+              value={citySort}
+              onValueChange={(v) => setCitySort(v)}
+              options={[
+                { value: "nights", label: "晚数" },
+                { value: "name", label: "名称" },
+              ]}
+            />
           </div>
-          <input className="map-city-search" type="search" value={cityQuery}
-            onChange={(e) => setCityQuery(e.target.value)} placeholder="搜索城市…" aria-label="搜索城市" />
+          <input
+            className="map-city-search"
+            type="search"
+            value={cityQuery}
+            onChange={(e) => setCityQuery(e.target.value)}
+            placeholder="搜索城市…"
+            aria-label="搜索城市"
+          />
           {unlocatedCount > 0 && (
-            <div className="map-unlocated-tip">{unlocatedCount} 座城市未定位，补全城市名可自动上图</div>
+            <div className="map-unlocated-tip">
+              {unlocatedCount} 座城市未定位，补全城市名可自动上图
+            </div>
           )}
           <div className="city-list">
             {shownCities.map((c) => (
-              <button key={c.city} className={"city-row" + (activeCity === c.city ? " active" : "")}
+              <button
+                key={c.city}
+                className={"city-row" + (activeCity === c.city ? " active" : "")}
                 disabled={c.lat == null}
                 aria-current={activeCity === c.city ? "true" : undefined}
                 onClick={() => c.lat != null && flyToCity(c.city, c.lat, c.lng!)}
-                title={c.lat == null ? "此城市未定位（编辑住宿记录补全城市名可自动定位）" : `定位到${c.city}`}>
-                <i className="city-dot" style={{ background: GROUP_HEX[c.topGroup as LoyaltyGroup] ?? BRASS }} />
+                title={
+                  c.lat == null
+                    ? "此城市未定位（编辑住宿记录补全城市名可自动定位）"
+                    : `定位到${c.city}`
+                }
+              >
+                <i
+                  className="city-dot"
+                  style={{ background: GROUP_HEX[c.topGroup as LoyaltyGroup] ?? BRASS }}
+                />
                 <span>{c.city}</span>
                 <span className="c-visits">{c.stays} 次</span>
                 <span className="n mono">{c.nights} 晚</span>
               </button>
             ))}
-            {shownCities.length === 0 && <div className="map-city-empty">未找到匹配的城市</div>}
-          </div>
-        </aside>
-        <div className="map-main">
-          <div ref={containerRef} style={{ position: "absolute", inset: 0 }} />
-          <button className="map-reset-btn" onClick={resetView} title="重置到全部酒店视图">
-            重置视图
-          </button>
-          <div className="map-legend">
-            <button type="button" className="map-legend-toggle" onClick={() => setLegendOpen((v) => !v)}>
-              图例
-            </button>
-            {legendOpen && (
-              <div className="map-legend-body">
-                {(["hilton", "huazhu", "other"] as LoyaltyGroup[]).map((g) => (
-                  <span key={g}><i style={{ background: GROUP_HEX[g] }} />{GROUP_META[g].short}</span>
-                ))}
-                <span className="map-legend-note">微气泡标签＝入住晚数</span>
-              </div>
+            {shownCities.length === 0 && (
+              <div className="map-city-empty">未找到匹配的城市</div>
             )}
           </div>
+        </aside>
+
+        <div className="map-main">
+          <div ref={containerRef} style={{ position: "absolute", inset: 0 }} />
+
+          {/* 浮动液态玻璃足迹统计 HUD */}
+          <div className="map-hud-wrap">
+            <GlassCard live surface="frosted" tintAmount="default" className="rounded-[22px] px-4 py-3">
+              <div className="map-hud-row">
+                <div className="map-hud-item">
+                  <b className="mono"><GlassCounter value={cities.length} /></b>
+                  <span>城</span>
+                </div>
+                <span className="map-hud-sep" aria-hidden="true" />
+                <div className="map-hud-item">
+                  <b className="mono"><GlassCounter value={countryCount} /></b>
+                  <span>国/地区</span>
+                </div>
+                <span className="map-hud-sep" aria-hidden="true" />
+                <div className="map-hud-item">
+                  <b className="mono"><GlassCounter value={hotels.length} /></b>
+                  <span>酒店</span>
+                </div>
+                {travelKm > 0 && (
+                  <>
+                    <span className="map-hud-sep" aria-hidden="true" />
+                    <div className="map-hud-item">
+                      <span>累计</span>
+                      <b className="mono"><GlassCounter value={travelKm} /></b>
+                      <span>km</span>
+                    </div>
+                  </>
+                )}
+                {farthest && (
+                  <>
+                    <span className="map-hud-sep hidden sm:block" aria-hidden="true" />
+                    <div className="map-hud-item hidden sm:flex">
+                      <span>最远 {farthest.city}</span>
+                      <b className="mono">{farthest.km.toLocaleString()}</b>
+                      <span>km</span>
+                    </div>
+                  </>
+                )}
+              </div>
+            </GlassCard>
+          </div>
+
           {geocoding && (
             <div className="map-geocoding" role="status">
               正在定位 <b className="mono">{geocoding.done}/{geocoding.total}</b> 家酒店…
             </div>
           )}
-          <div className="map-statbar">
-            <span>累计足迹 <b className="mono">{cities.length}</b> 城 · <b className="mono">{new Set(stays.map((s) => s.country)).size}</b> 国</span>
-            {homeBase && <span>最常入住 <b>{homeBase.city}</b>（{homeBase.nights}晚）</span>}
-            {farthest && <span>最远足迹 <b>{farthest.city}</b> · <b className="mono">{farthest.km.toLocaleString()}</b> km</span>}
-            {travelKm > 0 && <span>累计里程 <b className="mono">{travelKm.toLocaleString()}</b> km</span>}
+
+          {/* 浮动垂直液态玻璃地图控制组 */}
+          <div className="map-controls-wrap">
+            {legendOpen && (
+              <GlassCard live surface="frosted" tintAmount="default" className="rounded-[18px] p-3.5">
+                <div className="map-legend-card">
+                  {(["hilton", "huazhu", "other"] as LoyaltyGroup[]).map((g) => (
+                    <span key={g}>
+                      <i style={{ background: GROUP_HEX[g] }} />
+                      {GROUP_META[g].short}
+                    </span>
+                  ))}
+                  <span className="map-legend-note">数字代表入住晚数</span>
+                </div>
+              </GlassCard>
+            )}
+
+            <GlassButtonGroup orientation="vertical" size="lg" aria-label="地图控制">
+              <GlassButtonGroupItem
+                aria-label="放大地图"
+                className="px-0"
+                onClick={() => mapRef.current?.zoomIn()}
+              >
+                <IconPlus width={16} height={16} />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupItem
+                aria-label="缩小地图"
+                className="px-0"
+                onClick={() => mapRef.current?.zoomOut()}
+              >
+                <IconMinus />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupSeparator />
+              <GlassButtonGroupItem
+                aria-label="重置视图到全部酒店"
+                className="px-0"
+                onClick={resetView}
+              >
+                <IconFit />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupItem
+                aria-label="切换图例"
+                aria-pressed={legendOpen}
+                className={`px-0 ${legendOpen ? "text-[var(--gold)]" : ""}`}
+                onClick={() => setLegendOpen((v) => !v)}
+              >
+                <IconLayers />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

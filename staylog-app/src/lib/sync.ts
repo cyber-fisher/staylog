@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { isLocalMode, supabase } from "./supabase";
 import type { StayRow, MembershipRow } from "./supabase";
 import type { Membership, Stay } from "../types";
 
@@ -146,6 +146,10 @@ export function rowToMembership(r: MembershipRow): Membership {
 // ---- flush：把 outbox 逐条推到云端，成功即出队，网络错误保留重试 ----
 let flushing = false;
 export async function flush(): Promise<void> {
+  if (isLocalMode || !supabase) {
+    clearOutbox();
+    return;
+  }
   if (flushing) return;
   flushing = true;
   try {
@@ -186,6 +190,7 @@ export async function flush(): Promise<void> {
 // 分页拉全：Supabase 单次默认最多 1000 行，超出会被静默截断，故按 range 循环到取完。
 const PAGE = 1000;
 async function pullAll<T>(table: "stays" | "memberships"): Promise<T[]> {
+  if (isLocalMode || !supabase) return [];
   const out: T[] = [];
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await supabase.from(table).select("*").range(from, from + PAGE - 1);
@@ -258,6 +263,13 @@ export async function reconcile(local: {
   stays: Stay[];
   memberships: Membership[];
 }): Promise<ReconcileResult> {
+  if (isLocalMode || !supabase) {
+    return {
+      stays: local.stays,
+      memberships: local.memberships,
+      cloudWasEmpty: false,
+    };
+  }
   await flush();
   const [cloudStays, cloudMemberships] = await Promise.all([pullStays(), pullMemberships()]);
   const cloudWasEmpty = cloudStays.length === 0 && cloudMemberships.length === 0;
@@ -282,6 +294,9 @@ export function mergeLatest<T extends { id: string; updatedAt?: string }>(a: T[]
 
 /** 拉取当前用户的 profile（用户名与角色）。 */
 export async function fetchProfile(userId: string) {
+  if (isLocalMode || !supabase) {
+    return { id: userId, username: "本地调试", role: "admin" as const };
+  }
   const { data, error } = await supabase
     .from("profiles")
     .select("id, username, role")

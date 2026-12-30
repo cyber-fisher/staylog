@@ -1,6 +1,12 @@
+import dayjs from "dayjs";
 import type { Membership, Stay } from "../types";
 
 export const demoStays: Stay[] = [
+  { id: "d00", hotelName: "三亚海棠湾康莱德酒店", hotelNameEn: "Conrad Sanya Haitang Bay", brand: "康莱德", group: "hilton",
+    city: "三亚", country: "中国", lat: 18.3685, lng: 109.7483,
+    checkIn: dayjs().add(12, "day").format("YYYY-MM-DD"),
+    checkOut: dayjs().add(15, "day").format("YYYY-MM-DD"),
+    roomType: "豪华海景泳池别墅", rate: 3800, currency: "CNY", tags: ["度假"], notes: "海景别墅已确认" },
   { id: "d01", hotelName: "东京康莱德酒店", hotelNameEn: "Conrad Tokyo", brand: "康莱德", group: "hilton",
     city: "东京", country: "日本", lat: 35.6624, lng: 139.7597,
     checkIn: "2026-08-08", checkOut: "2026-08-12", roomType: "行政湾景大床房",

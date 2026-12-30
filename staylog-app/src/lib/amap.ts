@@ -95,7 +95,7 @@ export class AmapError extends Error {
 /** 把高德错误码转成用户能看懂的中文提示 */
 export function amapErrorText(code: string): string {
   switch (code) {
-    case "10001": return "高德 Key 无效，请到设置里核对";
+    case "10001": return "高德 Key 无效，请检查环境变量 VITE_AMAP_KEY";
     case "10003": return "高德今日调用次数已用完，明天再试或换 Key";
     case "10009": return "高德 Key 与安全设置不符（Web 服务 Key 请勿绑定域名白名单）";
     case "10012": return "高德 Key 权限不足，请确认申请的是「Web 服务」类型";
