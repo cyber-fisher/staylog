@@ -14,6 +14,7 @@ import ToastHost from "./components/Toast";
 import { isLocalMode } from "./lib/supabase";
 import { LOCAL_USER_ID, useAuth, useCurrentUser } from "./store/auth";
 import { useStaylog } from "./store/staylog";
+import { PALETTES, resolveTheme, useThemeStore } from "./store/theme";
 import {
   IconAward,
   IconBed,
@@ -45,16 +46,7 @@ function prefetch(key: string, factory: () => Promise<unknown>) {
   void factory();
 }
 
-type Theme = "system" | "light" | "dark";
 type MobileRoute = "/" | "/stays" | "/programs" | "/journey" | "/map";
-
-function applyResolvedTheme(t: Theme) {
-  const root = document.documentElement;
-  const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-  const resolved = t === "system" ? (prefersLight ? "light" : "dark") : t;
-  root.setAttribute("data-theme", resolved);
-  root.classList.toggle("dark", resolved === "dark");
-}
 
 function IconAuto() {
   return (
@@ -66,19 +58,23 @@ function IconAuto() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem("staylog-theme") as Theme) || "system"
-  );
+  const theme = useThemeStore((s) => s.theme);
+  const palette = useThemeStore((s) => s.palette);
+  const setTheme = useThemeStore((s) => s.setTheme);
+  const setPalette = useThemeStore((s) => s.setPalette);
+  const syncDom = useThemeStore((s) => s.syncDom);
 
   useEffect(() => {
-    applyResolvedTheme(theme);
-    localStorage.setItem("staylog-theme", theme);
+    syncDom();
     if (theme !== "system") return;
     const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const onChange = () => applyResolvedTheme("system");
+    const onChange = () => syncDom();
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, [theme]);
+  }, [theme, syncDom]);
+
+  const resolvedMode = resolveTheme(theme);
+  const activePaletteMeta = PALETTES.find((p) => p.id === palette) ?? PALETTES[0];
 
   const currentUser = useCurrentUser();
   const status = useAuth((s) => s.status);
@@ -254,6 +250,27 @@ export default function App() {
                 <NavLink to="/stats" onMouseEnter={() => prefetch("stats", importStats)}><span className="ico"><IconChart /></span>统计分析</NavLink>
               </div>
               <div className="spacer" />
+              <div className="nav-palette-row">
+                <span className="nav-palette-label">配色 · {activePaletteMeta.name}</span>
+                <div className="palette-swatches" role="radiogroup" aria-label="切换主题配色">
+                  {PALETTES.map((p) => {
+                    const active = p.id === palette;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={p.name}
+                        title={p.name}
+                        className={`palette-swatch${active ? " active" : ""}`}
+                        style={{ backgroundColor: resolvedMode === "light" ? p.swatchLight : p.swatchDark }}
+                        onClick={() => setPalette(p.id)}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
               <div className="nav-theme-row">
                 <span className="nav-theme-label">主题 · {themeLabel}</span>
                 <GlassButtonGroup size="sm" aria-label="切换主题">
@@ -313,6 +330,29 @@ export default function App() {
 
             {/* 移动端「更多」抽屉 */}
             <div className={`nav-secondary md:hidden ${moreOpen ? "open" : ""}`} aria-hidden={!moreOpen}>
+              <div className="flex items-center justify-between px-2 pb-2">
+                <span className="text-[13px] font-medium text-[var(--muted)]">
+                  配色 · {activePaletteMeta.name}
+                </span>
+                <div className="palette-swatches" role="radiogroup" aria-label="切换主题配色">
+                  {PALETTES.map((p) => {
+                    const active = p.id === palette;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={p.name}
+                        title={p.name}
+                        className={`palette-swatch${active ? " active" : ""}`}
+                        style={{ backgroundColor: resolvedMode === "light" ? p.swatchLight : p.swatchDark }}
+                        onClick={() => setPalette(p.id)}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
               <div className="flex items-center justify-between px-2 pb-2">
                 <span className="text-[13px] font-medium text-[var(--muted)]">主题 · {themeLabel}</span>
                 <GlassButtonGroup size="sm" aria-label="切换主题">
@@ -402,7 +442,7 @@ function AccessDenied() {
         <div className="art"><IconSettings width={34} height={34} /></div>
         <h2 className="serif">仅管理员可访问</h2>
         <p>数据管理与高德 Key 设置仅对管理员开放。你的住宿记录、会籍与地图不受影响，可正常使用。</p>
-        <GlassButton asChild material="tinted" size="md" className="bg-[var(--gold)] font-semibold text-[#16120a]">
+        <GlassButton asChild material="tinted" size="md" className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]">
           <NavLink to="/" style={{ textDecoration: "none" }}>返回总览</NavLink>
         </GlassButton>
       </div>

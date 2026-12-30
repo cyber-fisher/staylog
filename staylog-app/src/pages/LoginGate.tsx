@@ -112,7 +112,7 @@ export default function LoginGate() {
               material="tinted"
               size="lg"
               disabled={busy}
-              className="w-full justify-center bg-[var(--gold)] font-semibold text-[#16120a]"
+              className="w-full justify-center bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
             >
               {busy ? "处理中…" : mode === "register" ? "注册并进入" : "登录"}
             </GlassButton>

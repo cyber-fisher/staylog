@@ -38,11 +38,14 @@ export default function Stats() {
   const years = useMemo(() => yearsWithData(stays), [stays]);
   const currentYear = dayjs().year();
 
-  // 监听 data-theme 切换，确保切换深浅色时图表配色即时更新
+  // 监听 data-theme / data-palette 切换，确保切换深浅色与配色时图表配色即时更新
   const [themeTick, setThemeTick] = useState(0);
   useEffect(() => {
     const mo = new MutationObserver(() => setThemeTick((n) => n + 1));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-palette"],
+    });
     return () => mo.disconnect();
   }, []);
 
@@ -134,7 +137,7 @@ export default function Stats() {
           size="md"
           icon={<IconSparkle width={15} height={15} />}
           iconPosition="start"
-          className="bg-[var(--gold)] font-semibold text-[#16120a]"
+          className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
         >
           <Link to={`/stats/wrapped/${currentYear}`} style={{ textDecoration: "none" }}>
             查看 {currentYear} 年度总结

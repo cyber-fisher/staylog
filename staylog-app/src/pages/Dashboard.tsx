@@ -113,7 +113,7 @@ export default function Dashboard() {
               size="md"
               icon={<IconPlus width={15} height={15} />}
               iconPosition="start"
-              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
               onClick={openNew}
             >
               新增记录

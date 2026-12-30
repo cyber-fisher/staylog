@@ -123,7 +123,7 @@ export default function Wrapped() {
               asChild
               material="tinted"
               size="md"
-              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
             >
               <Link to="/stays" style={{ textDecoration: "none" }}>
                 去记录第一晚
@@ -283,7 +283,7 @@ export default function Wrapped() {
               disabled={shareState === "rendering"}
               icon={<IconDownload width={15} height={15} />}
               iconPosition="start"
-              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
               onClick={saveShareCard}
             >
               {shareState === "rendering" ? "生成中…" : "保存分享图"}

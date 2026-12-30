@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { useStaylog } from "../store/staylog";
+import { PALETTES, resolveTheme, useThemeStore, type ThemeMode } from "../store/theme";
 import { exportBackup, parseBackup } from "../lib/backup";
 import { AMAP_KEY } from "../lib/amap";
 import { isLocalMode } from "../lib/supabase";
@@ -13,6 +15,11 @@ export default function Settings() {
   const importData = useStaylog((s) => s.importData);
   const loadDemo = useStaylog((s) => s.loadDemo);
   const clearAll = useStaylog((s) => s.clearAll);
+  const theme = useThemeStore((s) => s.theme);
+  const palette = useThemeStore((s) => s.palette);
+  const setTheme = useThemeStore((s) => s.setTheme);
+  const setPalette = useThemeStore((s) => s.setPalette);
+  const resolvedMode = resolveTheme(theme);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
@@ -78,6 +85,49 @@ export default function Settings() {
         </div>
       )}
 
+      <div className="card settings-block">
+        <h3>外观与配色</h3>
+        <p>切换明暗模式与整站液态玻璃主色，所有按钮、光学背景与图表会即时更新并保存在本机浏览器。</p>
+        <div className="mb-4">
+          <GlassTabs<ThemeMode>
+            aria-label="外观模式"
+            size="md"
+            value={theme}
+            onValueChange={setTheme}
+            options={[
+              { value: "system", label: "跟随系统" },
+              { value: "light", label: "浅色模式" },
+              { value: "dark", label: "深色模式" },
+            ]}
+          />
+        </div>
+        <div className="palette-cards" role="radiogroup" aria-label="选择主题配色">
+          {PALETTES.map((p) => {
+            const active = p.id === palette;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                className={`palette-card${active ? " active" : ""}`}
+                onClick={() => setPalette(p.id)}
+              >
+                <span
+                  className="palette-card-dot"
+                  style={{ backgroundColor: resolvedMode === "light" ? p.swatchLight : p.swatchDark }}
+                  aria-hidden="true"
+                />
+                <span className="palette-card-info">
+                  <span className="palette-card-name">{p.name}</span>
+                  <span className="palette-card-desc">{p.desc}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {isLocalMode && (
         <div className="card settings-block">
           <h3>纯本地调试模式</h3>
@@ -114,7 +164,7 @@ export default function Settings() {
             size="md"
             icon={<IconDownload width={15} height={15} />}
             iconPosition="start"
-            className="bg-[var(--gold)] font-semibold text-[#16120a]"
+            className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
             onClick={() => exportBackup(stays, memberships)}
           >
             导出备份 JSON

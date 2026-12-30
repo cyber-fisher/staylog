@@ -58,9 +58,48 @@
 .sidenav a .ico svg{transition:transform 200ms cubic-bezier(.22,1,.36,1)}
 .sidenav a:hover .ico svg{transform:scale(1.08)}
 .sidenav .spacer{flex:1}
+.nav-palette-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 6px 4px;border-top:1px solid var(--line);margin-top:8px;
+}
+.nav-palette-label{font-size:var(--text-sm);color:var(--muted);white-space:nowrap}
+.palette-swatches{display:flex;align-items:center;gap:6px}
+.palette-swatch{
+  width:20px;height:20px;border-radius:9999px;padding:0;
+  border:1.5px solid rgba(255,255,255,0.22);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.18);
+  transition:transform 160ms cubic-bezier(.22,1,.36,1),box-shadow 160ms cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme="light"] .palette-swatch{border-color:rgba(15,23,42,0.18)}
+.palette-swatch:hover{transform:scale(1.12)}
+.palette-swatch.active{
+  box-shadow:0 0 0 2px var(--ink), 0 0 0 3.5px var(--text);
+}
+.palette-cards{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;
+}
+.palette-card{
+  display:flex;align-items:center;gap:12px;text-align:left;
+  padding:12px 14px;border-radius:12px;
+  background:var(--surface-2);border:1.5px solid var(--line);
+  transition:border-color 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1),transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.palette-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.palette-card.active{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent-soft) 100%,var(--surface-2));
+}
+.palette-card-dot{
+  width:24px;height:24px;border-radius:9999px;flex:0 0 auto;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,0.35), 0 3px 8px rgba(0,0,0,0.18);
+}
+.palette-card-info{min-width:0;display:flex;flex-direction:column;gap:2px}
+.palette-card-name{font-size:var(--text-sm);font-weight:600;color:var(--text)}
+.palette-card-desc{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .nav-theme-row{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:10px 6px;border-top:1px solid var(--line);margin-top:8px;
+  padding:8px 6px 10px;
 }
 .nav-theme-label{font-size:var(--text-sm);color:var(--muted);white-space:nowrap}
 .mobile-topbar{display:none}
@@ -77,18 +116,17 @@
 .horizon-stage{
   position:relative;isolation:isolate;overflow:hidden;
   border-radius:28px;padding:28px 28px 24px;margin-bottom:32px;
-  background:linear-gradient(145deg,#0d1628 0%,#12203a 52%,#1c2538 100%);
+  background:var(--stage-bg);
   border:1px solid rgba(255,255,255,0.1);
-  box-shadow:0 24px 60px rgba(2,6,18,0.45);
+  box-shadow:0 24px 60px rgba(2,6,18,0.42);
+  transition:background 300ms cubic-bezier(.22,1,.36,1),border-color 220ms cubic-bezier(.22,1,.36,1);
 }
 :root[data-theme="light"] .horizon-stage{
-  background:linear-gradient(145deg,#dbe7f5 0%,#e7edf6 55%,#f4e8d3 100%);
   border-color:rgba(15,23,42,0.08);
   box-shadow:0 18px 48px rgba(15,23,42,0.09);
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]) .horizon-stage{
-    background:linear-gradient(145deg,#dbe7f5 0%,#e7edf6 55%,#f4e8d3 100%);
     border-color:rgba(15,23,42,0.08);
     box-shadow:0 18px 48px rgba(15,23,42,0.09);
   }
@@ -96,24 +134,15 @@
 .horizon-orb{position:absolute;border-radius:9999px;pointer-events:none;z-index:-1}
 .horizon-orb-a{
   width:420px;height:420px;top:-140px;right:-80px;
-  background:radial-gradient(circle,rgba(214,178,94,0.44) 0%,rgba(214,178,94,0.12) 48%,transparent 74%);
+  background:var(--orb-a);
 }
 .horizon-orb-b{
   width:460px;height:460px;bottom:-220px;left:-120px;
-  background:radial-gradient(circle,rgba(75,134,232,0.42) 0%,rgba(75,134,232,0.1) 50%,transparent 75%);
+  background:var(--orb-b);
 }
 .horizon-orb-c{
   width:320px;height:320px;top:38%;left:36%;
-  background:radial-gradient(circle,rgba(230,129,78,0.22) 0%,transparent 68%);
-}
-:root[data-theme="light"] .horizon-orb-a{
-  background:radial-gradient(circle,rgba(208,162,68,0.28) 0%,rgba(208,162,68,0.08) 48%,transparent 72%);
-}
-:root[data-theme="light"] .horizon-orb-b{
-  background:radial-gradient(circle,rgba(56,122,224,0.34) 0%,rgba(56,122,224,0.09) 50%,transparent 75%);
-}
-:root[data-theme="light"] .horizon-orb-c{
-  background:radial-gradient(circle,rgba(226,124,74,0.22) 0%,transparent 68%);
+  background:var(--orb-c);
 }
 .horizon-grid{
   position:absolute;inset:0;pointer-events:none;z-index:-1;
@@ -207,7 +236,7 @@
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 button.filter-chip{cursor:pointer;transition:border-color 160ms cubic-bezier(.22,1,.36,1),color 160ms cubic-bezier(.22,1,.36,1),background-color 160ms cubic-bezier(.22,1,.36,1);user-select:none}
 button.filter-chip:hover{border-color:var(--brass);color:var(--text)}
-button.filter-chip.on{background:var(--brass);border-color:var(--brass);color:#1a1509;font-weight:600}
+button.filter-chip.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg);font-weight:600}
 button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .btn-ghost{background:transparent;border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--brass);color:var(--text)}
@@ -1329,7 +1358,7 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
 .map-popup .sub{color:var(--muted)}
 .map-popup-cta{
   display:block;width:100%;margin-top:12px;padding:8px;border-radius:8px;
-  background:var(--brass);color:var(--ink);font-weight:600;font-size:12.5px;text-align:center;
+  background:var(--btn-bg);color:var(--btn-fg);font-weight:600;font-size:12.5px;text-align:center;
 }
 .map-popup-cta:hover{filter:brightness(1.08)}
 .maplibregl-popup-content{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px!important}
@@ -1357,11 +1386,10 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
   position:relative;isolation:isolate;
   min-height:100dvh;display:flex;flex-direction:column;align-items:center;
   scroll-snap-type:y mandatory;overflow-y:auto;height:100dvh;flex:1;
-  background:linear-gradient(160deg,#091224 0%,#14223d 50%,#1b1929 100%);
+  background:var(--stage-bg);
   color:#f8fafc;
 }
 :root[data-theme="light"] .wrapped{
-  background:linear-gradient(160deg,#d8e6f6 0%,#edf2f8 52%,#f4e6cf 100%);
   color:#0f172a;
 }
 .wrapped-card{
@@ -1447,7 +1475,7 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
 /* 已解锁：金箔压印章 + 金描边，名称烫金 */
 .badge.on{border-color:color-mix(in srgb,var(--brass) 42%,var(--line));box-shadow:var(--emboss)}
 .badge.on:hover{border-color:var(--brass)}
-.badge.on .bg-seal{background:var(--gold-foil);color:#241c08;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.badge.on .bg-seal{background:var(--btn-bg);color:var(--btn-fg);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
 .badge.on .bg-name{color:var(--brass)}
 .badge.on .bg-at{color:var(--brass);opacity:.8}
 /* 金牌级别再加一圈外环，与铜/银拉开 */
@@ -1523,15 +1551,7 @@ dialog.paste-dialog{max-width:520px;width:calc(100vw - 32px);padding:22px 24px}
 .login-backdrop{
   position:relative;isolation:isolate;flex:1;min-height:100dvh;width:100%;
   display:flex;align-items:center;justify-content:center;padding:32px 20px;overflow:hidden;
-  background:linear-gradient(145deg,#091120 0%,#101d35 50%,#191d2b 100%);
-}
-:root[data-theme="light"] .login-backdrop{
-  background:linear-gradient(145deg,#d7e4f4 0%,#eaf0f7 52%,#f4e8d4 100%);
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]) .login-backdrop{
-    background:linear-gradient(145deg,#d7e4f4 0%,#eaf0f7 52%,#f4e8d4 100%);
-  }
+  background:var(--stage-bg);
 }
 .login-brand{display:flex;align-items:baseline;gap:10px;justify-content:center;margin-bottom:22px}
 .login-brand .zh{font-size:34px;letter-spacing:.1em;font-weight:700;
@@ -1553,7 +1573,7 @@ dialog.paste-dialog{max-width:520px;width:calc(100vw - 32px);padding:22px 24px}
 
 /* 侧栏底部用户身份 */
 .user-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:var(--surface);margin-bottom:6px}
-.user-chip .avatar{width:28px;height:28px;border-radius:50%;background:var(--brass);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:0 0 auto}
+.user-chip .avatar{width:28px;height:28px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:0 0 auto}
 .user-chip .info{min-width:0;flex:1}
 .user-chip .name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user-chip .role{font-size:10px;letter-spacing:.1em;color:var(--faint)}

@@ -99,7 +99,7 @@ export default function Programs() {
             size="md"
             icon={<IconPlus width={15} height={15} />}
             iconPosition="start"
-            className="bg-[var(--gold)] font-semibold text-[#16120a]"
+            className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
             onClick={openNew}
           >
             添加计划
@@ -137,7 +137,7 @@ export default function Programs() {
               size="md"
               icon={<IconPlus width={15} height={15} />}
               iconPosition="start"
-              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
               onClick={openNew}
             >
               添加计划
@@ -154,7 +154,7 @@ export default function Programs() {
             <GlassButton
               material="tinted"
               size="md"
-              className="bg-[var(--gold)] font-semibold text-[#16120a]"
+              className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
               onClick={() => setActiveId(null)}
             >
               完成

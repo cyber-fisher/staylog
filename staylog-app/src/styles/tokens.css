@@ -1,6 +1,8 @@
 /* ============ 宿迹 STAYLOG design tokens ============
-   Dark: Midnight Concierge（深邃夜空石板蓝 + 哑光香槟金箔）
-   Light: Gallery Alabaster（冷调建筑石膏灰 + 典雅古铜金） */
+   支持 5 套主题配色（冰川蓝 / 黑曜石 / 松石翠 / 绛红绒 / 琥珀金）× 深浅双模式。
+   --gold / --brass 保留为 --accent 的别名以兼容既有组件与图表引用。 */
+
+/* 默认主题：冰川蓝（Glacier Dark） */
 :root {
   --font-sans: "Plus Jakarta Sans", -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif: "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
@@ -10,22 +12,32 @@
   --text-body: 0.9375rem;    /* 15px */
   --text-sm: 0.8125rem;      /* 13px */
 
-  /* Midnight Concierge (Dark default) */
-  --ink: #090c12;
-  --surface: #111622;
-  --surface-2: #182032;
-  --surface-hover: #1e2840;
+  --ink: #080c14;
+  --surface: #101726;
+  --surface-2: #172136;
+  --surface-hover: #1f2d49;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #f1f4f9;
-  --muted: #9aa5b8;
-  --faint: #7b899f;
+  --text: #f1f5fb;
+  --muted: #9aa7bd;
+  --faint: #7b8aa4;
 
-  --gold: #d6b25e;
-  --brass: var(--gold);
-  --gold-soft: rgba(214, 178, 94, 0.14);
-  --brass-soft: var(--gold-soft);
-  --gold-foil: linear-gradient(135deg, #f4da93 0%, #d6b25e 45%, #a58134 100%);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-foil: linear-gradient(135deg, #93c5fd 0%, #4b86e8 50%, #2563eb 100%);
+  --btn-bg: #2563eb;
+  --btn-fg: #ffffff;
+
+  --gold: var(--accent);
+  --brass: var(--accent);
+  --gold-soft: var(--accent-soft);
+  --brass-soft: var(--accent-soft);
+  --gold-foil: var(--accent-foil);
+
+  --stage-bg: linear-gradient(145deg, #0b162a 0%, #112240 52%, #192946 100%);
+  --orb-a: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 74%);
+  --orb-b: radial-gradient(circle, rgba(37, 99, 235, 0.46) 0%, rgba(37, 99, 235, 0.12) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, transparent 68%);
 
   --emboss: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(2, 6, 16, 0.42);
   --radius-card: 18px;
@@ -33,7 +45,7 @@
   --warn: #e2ad4d;
   --danger: #e46c67;
   --map-dot: #2c3548;
-  --map-glow: rgba(214, 178, 94, 0.35);
+  --map-glow: color-mix(in srgb, var(--accent) 35%, transparent);
   --hilton: #4b86e8;
   --huazhu: #e6814e;
   --other: #8e9bb2;
@@ -44,30 +56,35 @@
   color-scheme: dark;
 }
 
+/* 浅色基准（默认冰川蓝 Glacier Light） */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --ink: #eef2f6;
+    --ink: #edf2f8;
     --surface: #ffffff;
-    --surface-2: #e5ebf2;
-    --surface-hover: #dbe3ed;
+    --surface-2: #e3ebf5;
+    --surface-hover: #d7e2ef;
     --line: rgba(15, 23, 42, 0.09);
     --line-strong: rgba(15, 23, 42, 0.16);
     --text: #0f172a;
     --muted: #475569;
     --faint: #64748b;
 
-    --gold: #9a7424;
-    --brass: var(--gold);
-    --gold-soft: rgba(154, 116, 36, 0.12);
-    --brass-soft: var(--gold-soft);
-    --gold-foil: linear-gradient(135deg, #c9a24b 0%, #a78028 48%, #86631a 100%);
+    --accent: #1d4ed8;
+    --accent-soft: rgba(29, 78, 216, 0.12);
+    --accent-foil: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 55%, #1e40af 100%);
+    --btn-bg: #1d4ed8;
+    --btn-fg: #ffffff;
+
+    --stage-bg: linear-gradient(145deg, #d7e6f9 0%, #eaf1fa 55%, #dbe7f7 100%);
+    --orb-a: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 72%);
+    --orb-b: radial-gradient(circle, rgba(37, 99, 235, 0.26) 0%, rgba(37, 99, 235, 0.07) 50%, transparent 75%);
+    --orb-c: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 68%);
 
     --emboss: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 24px rgba(15, 23, 42, 0.06);
     --good: #1f8a58;
     --warn: #a67618;
     --danger: #c63f3f;
     --map-dot: #cbd5e1;
-    --map-glow: rgba(154, 116, 36, 0.28);
     --hilton: #255bc0;
     --huazhu: #c85b28;
     --other: #5c667a;
@@ -78,34 +95,234 @@
 }
 
 :root[data-theme="light"] {
-  --ink: #eef2f6;
+  --ink: #edf2f8;
   --surface: #ffffff;
-  --surface-2: #e5ebf2;
-  --surface-hover: #dbe3ed;
+  --surface-2: #e3ebf5;
+  --surface-hover: #d7e2ef;
   --line: rgba(15, 23, 42, 0.09);
   --line-strong: rgba(15, 23, 42, 0.16);
   --text: #0f172a;
   --muted: #475569;
   --faint: #64748b;
 
-  --gold: #9a7424;
-  --brass: var(--gold);
-  --gold-soft: rgba(154, 116, 36, 0.12);
-  --brass-soft: var(--gold-soft);
-  --gold-foil: linear-gradient(135deg, #c9a24b 0%, #a78028 48%, #86631a 100%);
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.12);
+  --accent-foil: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 55%, #1e40af 100%);
+  --btn-bg: #1d4ed8;
+  --btn-fg: #ffffff;
+
+  --stage-bg: linear-gradient(145deg, #d7e6f9 0%, #eaf1fa 55%, #dbe7f7 100%);
+  --orb-a: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 72%);
+  --orb-b: radial-gradient(circle, rgba(37, 99, 235, 0.26) 0%, rgba(37, 99, 235, 0.07) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 68%);
 
   --emboss: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 24px rgba(15, 23, 42, 0.06);
   --good: #1f8a58;
   --warn: #a67618;
   --danger: #c63f3f;
   --map-dot: #cbd5e1;
-  --map-glow: rgba(154, 116, 36, 0.28);
   --hilton: #255bc0;
   --huazhu: #c85b28;
   --other: #5c667a;
   --shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
   --glass-surface: var(--ink);
   color-scheme: light;
+}
+
+/* ============ 配色 2：黑曜石（Obsidian）============ */
+:root[data-palette="obsidian"] {
+  --ink: #0a0b0e;
+  --surface: #13151b;
+  --surface-2: #1c202a;
+  --surface-hover: #252b38;
+  --accent: #cbd5e1;
+  --accent-soft: rgba(203, 213, 225, 0.14);
+  --accent-foil: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 52%, #94a3b8 100%);
+  --btn-bg: #3e4c66;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #101218 0%, #171b24 52%, #1f2532 100%);
+  --orb-a: radial-gradient(circle, rgba(203, 213, 225, 0.28) 0%, rgba(203, 213, 225, 0.08) 48%, transparent 74%);
+  --orb-b: radial-gradient(circle, rgba(100, 116, 139, 0.34) 0%, rgba(100, 116, 139, 0.08) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(148, 163, 184, 0.18) 0%, transparent 68%);
+}
+:root[data-theme="light"][data-palette="obsidian"] {
+  --ink: #eff1f4;
+  --surface: #ffffff;
+  --surface-2: #e5e8ee;
+  --surface-hover: #d8dde6;
+  --accent: #181c24;
+  --accent-soft: rgba(24, 28, 36, 0.1);
+  --accent-foil: linear-gradient(135deg, #475569 0%, #181c24 55%, #090b10 100%);
+  --btn-bg: #181c24;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #dde1e8 0%, #eef0f4 55%, #d6dce5 100%);
+  --orb-a: radial-gradient(circle, rgba(100, 116, 139, 0.22) 0%, rgba(100, 116, 139, 0.06) 48%, transparent 72%);
+  --orb-b: radial-gradient(circle, rgba(71, 85, 105, 0.2) 0%, rgba(71, 85, 105, 0.06) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(148, 163, 184, 0.18) 0%, transparent 68%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-palette="obsidian"] {
+    --ink: #eff1f4;
+    --surface: #ffffff;
+    --surface-2: #e5e8ee;
+    --surface-hover: #d8dde6;
+    --accent: #181c24;
+    --accent-soft: rgba(24, 28, 36, 0.1);
+    --accent-foil: linear-gradient(135deg, #475569 0%, #181c24 55%, #090b10 100%);
+    --btn-bg: #181c24;
+    --btn-fg: #ffffff;
+    --stage-bg: linear-gradient(145deg, #dde1e8 0%, #eef0f4 55%, #d6dce5 100%);
+    --orb-a: radial-gradient(circle, rgba(100, 116, 139, 0.22) 0%, rgba(100, 116, 139, 0.06) 48%, transparent 72%);
+    --orb-b: radial-gradient(circle, rgba(71, 85, 105, 0.2) 0%, rgba(71, 85, 105, 0.06) 50%, transparent 75%);
+    --orb-c: radial-gradient(circle, rgba(148, 163, 184, 0.18) 0%, transparent 68%);
+  }
+}
+
+/* ============ 配色 3：松石翠（Emerald）============ */
+:root[data-palette="emerald"] {
+  --ink: #07100e;
+  --surface: #0e1a18;
+  --surface-2: #152623;
+  --surface-hover: #1c332f;
+  --accent: #38c49f;
+  --accent-soft: rgba(56, 196, 159, 0.16);
+  --accent-foil: linear-gradient(135deg, #6ee7b7 0%, #2ab590 50%, #0f766e 100%);
+  --btn-bg: #0f766e;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #071b18 0%, #0d2b27 52%, #133133 100%);
+  --orb-a: radial-gradient(circle, rgba(45, 212, 191, 0.36) 0%, rgba(45, 212, 191, 0.1) 48%, transparent 74%);
+  --orb-b: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0.09) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 68%);
+}
+:root[data-theme="light"][data-palette="emerald"] {
+  --ink: #ebf3f1;
+  --surface: #ffffff;
+  --surface-2: #deebe7;
+  --surface-hover: #d1e2dd;
+  --accent: #0f6b63;
+  --accent-soft: rgba(15, 107, 99, 0.12);
+  --accent-foil: linear-gradient(135deg, #14b8a6 0%, #0f766e 52%, #115e59 100%);
+  --btn-bg: #0f6b63;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #d2eae4 0%, #e7f3ef 55%, #d6eae9 100%);
+  --orb-a: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(20, 184, 166, 0.08) 48%, transparent 72%);
+  --orb-b: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 68%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-palette="emerald"] {
+    --ink: #ebf3f1;
+    --surface: #ffffff;
+    --surface-2: #deebe7;
+    --surface-hover: #d1e2dd;
+    --accent: #0f6b63;
+    --accent-soft: rgba(15, 107, 99, 0.12);
+    --accent-foil: linear-gradient(135deg, #14b8a6 0%, #0f766e 52%, #115e59 100%);
+    --btn-bg: #0f6b63;
+    --btn-fg: #ffffff;
+    --stage-bg: linear-gradient(145deg, #d2eae4 0%, #e7f3ef 55%, #d6eae9 100%);
+    --orb-a: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(20, 184, 166, 0.08) 48%, transparent 72%);
+    --orb-b: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.06) 50%, transparent 75%);
+    --orb-c: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 68%);
+  }
+}
+
+/* ============ 配色 4：绛红绒（Crimson）============ */
+:root[data-palette="crimson"] {
+  --ink: #10090d;
+  --surface: #1a1117;
+  --surface-2: #261922;
+  --surface-hover: #33222e;
+  --accent: #f06e8c;
+  --accent-soft: rgba(240, 110, 140, 0.16);
+  --accent-foil: linear-gradient(135deg, #fda4af 0%, #e8587a 50%, #9f1239 100%);
+  --btn-bg: #be123c;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #1e0d16 0%, #2c1421 52%, #24192b 100%);
+  --orb-a: radial-gradient(circle, rgba(244, 63, 94, 0.36) 0%, rgba(244, 63, 94, 0.1) 48%, transparent 74%);
+  --orb-b: radial-gradient(circle, rgba(190, 18, 60, 0.38) 0%, rgba(190, 18, 60, 0.1) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 68%);
+}
+:root[data-theme="light"][data-palette="crimson"] {
+  --ink: #f4eef0;
+  --surface: #ffffff;
+  --surface-2: #eae0e4;
+  --surface-hover: #e0d2d8;
+  --accent: #9f1239;
+  --accent-soft: rgba(159, 18, 57, 0.12);
+  --accent-foil: linear-gradient(135deg, #e11d48 0%, #9f1239 55%, #881337 100%);
+  --btn-bg: #9f1239;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #f3dee5 0%, #f6edf0 55%, #efe3dc 100%);
+  --orb-a: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, rgba(225, 29, 72, 0.06) 48%, transparent 72%);
+  --orb-b: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(244, 114, 182, 0.06) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 68%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-palette="crimson"] {
+    --ink: #f4eef0;
+    --surface: #ffffff;
+    --surface-2: #eae0e4;
+    --surface-hover: #e0d2d8;
+    --accent: #9f1239;
+    --accent-soft: rgba(159, 18, 57, 0.12);
+    --accent-foil: linear-gradient(135deg, #e11d48 0%, #9f1239 55%, #881337 100%);
+    --btn-bg: #9f1239;
+    --btn-fg: #ffffff;
+    --stage-bg: linear-gradient(145deg, #f3dee5 0%, #f6edf0 55%, #efe3dc 100%);
+    --orb-a: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, rgba(225, 29, 72, 0.06) 48%, transparent 72%);
+    --orb-b: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(244, 114, 182, 0.06) 50%, transparent 75%);
+    --orb-c: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 68%);
+  }
+}
+
+/* ============ 配色 5：琥珀金（Amber）============ */
+:root[data-palette="amber"] {
+  --ink: #0b0c10;
+  --surface: #13151d;
+  --surface-2: #1c1f2b;
+  --surface-hover: #252a3a;
+  --accent: #d6b25e;
+  --accent-soft: rgba(214, 178, 94, 0.14);
+  --accent-foil: linear-gradient(135deg, #f4da93 0%, #d6b25e 45%, #a58134 100%);
+  --btn-bg: #9a5a18;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #0d1628 0%, #12203a 52%, #1c2538 100%);
+  --orb-a: radial-gradient(circle, rgba(214, 178, 94, 0.4) 0%, rgba(214, 178, 94, 0.1) 48%, transparent 74%);
+  --orb-b: radial-gradient(circle, rgba(75, 134, 232, 0.36) 0%, rgba(75, 134, 232, 0.09) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(230, 129, 78, 0.2) 0%, transparent 68%);
+}
+:root[data-theme="light"][data-palette="amber"] {
+  --ink: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #e4e9f0;
+  --surface-hover: #d8e0ea;
+  --accent: #966418;
+  --accent-soft: rgba(150, 100, 24, 0.12);
+  --accent-foil: linear-gradient(135deg, #c9973e 0%, #9a691b 50%, #7d5110 100%);
+  --btn-bg: #8c5215;
+  --btn-fg: #ffffff;
+  --stage-bg: linear-gradient(145deg, #dbe7f5 0%, #e7edf6 55%, #f4e8d3 100%);
+  --orb-a: radial-gradient(circle, rgba(208, 162, 68, 0.28) 0%, rgba(208, 162, 68, 0.08) 48%, transparent 72%);
+  --orb-b: radial-gradient(circle, rgba(56, 122, 224, 0.28) 0%, rgba(56, 122, 224, 0.07) 50%, transparent 75%);
+  --orb-c: radial-gradient(circle, rgba(226, 124, 74, 0.18) 0%, transparent 68%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-palette="amber"] {
+    --ink: #eef1f5;
+    --surface: #ffffff;
+    --surface-2: #e4e9f0;
+    --surface-hover: #d8e0ea;
+    --accent: #966418;
+    --accent-soft: rgba(150, 100, 24, 0.12);
+    --accent-foil: linear-gradient(135deg, #c9973e 0%, #9a691b 50%, #7d5110 100%);
+    --btn-bg: #8c5215;
+    --btn-fg: #ffffff;
+    --stage-bg: linear-gradient(145deg, #dbe7f5 0%, #e7edf6 55%, #f4e8d3 100%);
+    --orb-a: radial-gradient(circle, rgba(208, 162, 68, 0.28) 0%, rgba(208, 162, 68, 0.08) 48%, transparent 72%);
+    --orb-b: radial-gradient(circle, rgba(56, 122, 224, 0.28) 0%, rgba(56, 122, 224, 0.07) 50%, transparent 75%);
+    --orb-c: radial-gradient(circle, rgba(226, 124, 74, 0.18) 0%, transparent 68%);
+  }
 }
 
 @layer base {
@@ -154,7 +371,7 @@
   textarea:focus-visible,
   button:focus-visible,
   a:focus-visible {
-    outline: 2px solid var(--brass);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -229,7 +446,7 @@
   }
 
   .btn:hover {
-    border-color: var(--gold);
+    border-color: var(--accent);
     transform: translateY(-1px);
   }
 
@@ -238,17 +455,17 @@
   }
 
   .btn-primary {
-    background: var(--gold-foil);
+    background: var(--btn-bg);
     border: none;
-    color: #1f1706;
-    font-weight: 700;
+    color: var(--btn-fg);
+    font-weight: 600;
     letter-spacing: 0.01em;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 14px color-mix(in srgb, var(--gold) 28%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px color-mix(in srgb, var(--btn-bg) 34%, transparent);
   }
 
   .btn-primary:hover {
-    filter: brightness(1.06);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px color-mix(in srgb, var(--gold) 36%, transparent);
+    filter: brightness(1.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 8px 20px color-mix(in srgb, var(--btn-bg) 42%, transparent);
   }
 
   .btn-danger {
