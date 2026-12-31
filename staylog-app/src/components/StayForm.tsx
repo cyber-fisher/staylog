@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import type { LoyaltyGroup, Stay } from "../types";
 import { GROUP_BRANDS, GROUP_META } from "../types";
 import { geocodeCity } from "../lib/geocode";
@@ -394,8 +395,23 @@ export default function StayForm({ open, initial, onSave, onClose }: Props) {
           </div>
         </div>
         <div className="drawer-foot">
-          <button type="button" className="btn" onClick={onClose}>取消</button>
-          <button type="submit" className="btn btn-primary">保存记录</button>
+          <GlassButton
+            type="button"
+            material="tinted"
+            size="md"
+            className="border border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--text)]"
+            onClick={onClose}
+          >
+            取消
+          </GlassButton>
+          <GlassButton
+            type="submit"
+            material="tinted"
+            size="md"
+            className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
+          >
+            保存记录
+          </GlassButton>
         </div>
       </form>
     </>

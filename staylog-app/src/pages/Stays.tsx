@@ -219,15 +219,28 @@ export default function Stays() {
               </select>
             )}
 
-            {groupOptions.length > 2 && (
-              <GlassTabs
-                aria-label="按集团筛选"
-                size="md"
-                value={groupFilter || "all"}
-                onValueChange={(v) => setGroupFilter(v === "all" ? "" : (v as LoyaltyGroup))}
-                options={groupOptions}
-              />
-            )}
+            {groupOptions.length > 2 &&
+              (groupOptions.length <= 5 ? (
+                <GlassTabs
+                  aria-label="按集团筛选"
+                  size="md"
+                  value={groupFilter || "all"}
+                  onValueChange={(v) => setGroupFilter(v === "all" ? "" : (v as LoyaltyGroup))}
+                  options={groupOptions}
+                />
+              ) : (
+                <select
+                  value={groupFilter}
+                  onChange={(e) => setGroupFilter(e.target.value as "" | LoyaltyGroup)}
+                  aria-label="按集团筛选"
+                >
+                  {groupOptions.map((o) => (
+                    <option key={o.value} value={o.value === "all" ? "" : o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              ))}
 
             {(q || groupFilter || yearFilter) && (
               <GlassButton

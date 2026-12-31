@@ -292,7 +292,7 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
 .apple-wallet-stack {
   position: relative;
   width: 100%;
-  min-height: calc(210px + (var(--card-count, 1) - 1) * 66px);
+  min-height: calc(226px + (var(--card-count, 1) - 1) * 72px);
   padding-bottom: 30px;
 }
 
@@ -302,33 +302,33 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
   top: 0;
   left: 0;
   width: 100%;
-  transform: translateY(calc(var(--stack-idx, 0) * 66px));
+  transform: translateY(calc(var(--stack-idx, 0) * 72px));
   z-index: calc(var(--stack-idx, 0) + 1);
-  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.62s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: aw-card-cascade 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--stack-idx, 0) * 0.1s);
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: aw-card-cascade 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stack-idx, 0) * 0.08s);
   will-change: transform;
 }
 
 @keyframes aw-card-cascade {
   0% {
     opacity: 0;
-    transform: translateY(calc(var(--stack-idx, 0) * 66px + 44px)) scale(0.95);
+    transform: translateY(calc(var(--stack-idx, 0) * 72px + 40px)) scale(0.96);
   }
   100% {
     opacity: 1;
-    transform: translateY(calc(var(--stack-idx, 0) * 66px)) scale(1);
+    transform: translateY(calc(var(--stack-idx, 0) * 72px)) scale(1);
   }
 }
 
 .apple-wallet-card-wrapper.in-stack:hover {
-  transform: translateY(calc(var(--stack-idx, 0) * 66px - 18px)) scale(1.018);
+  transform: translateY(calc(var(--stack-idx, 0) * 72px - 18px)) scale(1.016);
   z-index: 50;
 }
 
 .apple-wallet-card-wrapper.in-stack:hover .apple-pass-card {
-  box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(255, 255, 255, 0.22) inset;
+  box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
 }
 
 .apple-wallet-card-wrapper.standalone {
@@ -350,28 +350,26 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
   }
 }
 
-/* ============ Apple Wallet 卡片面 (Pass Face) ============ */
+/* ============ 官方风格酒店数字会籍卡面 ============ */
 .apple-pass-card {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  height: 208px;
-  padding: 18px 22px 16px;
+  height: 222px;
+  padding: 20px 24px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   cursor: pointer;
   user-select: none;
-  background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 2px, transparent 2px 4px),
-    linear-gradient(145deg, color-mix(in srgb,var(--tint) 48%,#0b0d11) 0%,
-                    color-mix(in srgb,var(--tint) 16%,#0b0d11) 48%, #07080b 100%);
-  border: 1px solid color-mix(in srgb,var(--tint) 45%, rgba(255,255,255,.16));
-  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(255, 255, 255, 0.1) inset;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease;
+  color: #f8fafc;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--tint) 58%, #0f1420) 0%, #101521 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
 }
 
 .apple-pass-card:active {
@@ -379,283 +377,518 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 卡面高光与慢速流动微光质感 */
+.apple-pass-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 缎面微光高光（低干扰流动） */
 .aw-specular {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 85% 15%, rgba(255,255,255,0.18) 0%, transparent 55%),
-              linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 45%);
-  background-size: 200% 200%;
-  animation: aw-ambient-sheen 10s infinite ease-in-out alternate;
+  background:
+    radial-gradient(ellipse 68% 60% at 88% 8%, rgba(255, 255, 255, 0.2) 0%, transparent 62%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 38%, rgba(255, 255, 255, 0.03) 72%, transparent 100%);
+  background-size: 160% 160%;
+  animation: aw-ambient-sheen 12s infinite ease-in-out alternate;
 }
 
 @keyframes aw-ambient-sheen {
-  0% {
-    background-position: 0% 0%;
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 1.1;
-  }
-  100% {
-    background-position: 100% 100%;
-    opacity: 0.75;
-  }
+  0% { background-position: 0% 0%; opacity: 0.72; }
+  50% { opacity: 1; }
+  100% { background-position: 100% 100%; opacity: 0.72; }
 }
 
-.aw-watermark {
+/* 右侧官方几何矢量暗纹 */
+.aw-artwork {
   position: absolute;
-  right: -8px;
-  bottom: 24px;
-  font-size: 58px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  color: #ffffff;
-  opacity: 0.045;
+  right: -12px;
+  top: 0;
+  height: 100%;
+  width: 260px;
   pointer-events: none;
-  white-space: nowrap;
+  color: #ffffff;
+  z-index: 0;
 }
 
-/* 卡头：品牌与等级 */
+/* 1. 卡头：品牌官方标识锁合 + 等级金属铭牌 */
 .aw-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  z-index: 2;
 }
 
-.aw-brand {
+.aw-brand-lockup {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-width: 0;
 }
 
-.aw-logo-chip {
-  width: 32px;
-  height: 24px;
-  border-radius: 5px;
+.aw-brand-emblem {
   flex: 0 0 auto;
+  color: currentColor;
+  opacity: 0.95;
+}
+
+.aw-accent-pillar {
+  width: 4px;
+  height: 28px;
+  border-radius: 99px;
+  flex: 0 0 auto;
+}
+.aw-pillar-mb { background: linear-gradient(180deg, #f97316, #dc2626); }
+.aw-pillar-ihg { background: linear-gradient(180deg, #fb923c, #e11d48); }
+
+.aw-monogram-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #241c08;
-  background: var(--gold-foil);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 5px rgba(0,0,0,.3);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  flex: 0 0 auto;
+}
+.aw-monogram-serif {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
 }
 
-.aw-brand-titles {
+.aw-lockup-text {
   display: flex;
   flex-direction: column;
+  gap: 1px;
   min-width: 0;
 }
 
-.aw-brand-name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .01em;
+.aw-lockup-primary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
 }
 
-.aw-brand-en {
-  font-size: 9.5px;
-  letter-spacing: .18em;
-  color: rgba(255,255,255,0.6);
-  font-weight: 500;
+.aw-wordmark-serif {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.aw-tier-pill {
+.aw-wordmark-bold {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.aw-wordmark-track {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.aw-wordmark-pipe {
+  width: 1px;
+  height: 13px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.aw-wordmark-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.aw-wordmark-sub {
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: .1em;
-  padding: 4px 10px;
-  border-radius: 99px;
+  letter-spacing: 0.16em;
+  opacity: 0.88;
+}
+
+.aw-lockup-zh {
+  font-size: 11px;
+  opacity: 0.68;
+  letter-spacing: 0.06em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aw-tier-badge {
   flex: 0 0 auto;
-  background: rgba(0,0,0,.35);
-  backdrop-filter: blur(8px);
-  color: var(--gold);
-  border: 1px solid color-mix(in srgb,var(--gold) 50%, rgba(255,255,255,.2));
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-}
-
-/* 卡片中部：金属芯片 + 无线感应标 与 积分主视觉 */
-.aw-body {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 2;
-  margin: auto 0;
-}
-
-.aw-chip-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.aw-emv-chip {
-  display: flex;
-  align-items: center;
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.35));
-}
-
-.aw-contactless {
-  color: rgba(255,255,255,0.45);
-  display: flex;
-  align-items: center;
-}
-
-.aw-balance-group {
-  text-align: right;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: 1px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
 }
 
-.aw-balance-label {
-  font-size: 9px;
-  letter-spacing: .16em;
-  color: rgba(255,255,255,0.55);
+.aw-tier-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.aw-tier-en {
+  font-size: 9.5px;
   font-weight: 600;
-  margin-bottom: 2px;
+  letter-spacing: 0.15em;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+/* 2. 中部核心信息：积分主视觉 + 年度定级晚数 */
+.aw-mid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-bottom: 12px;
+}
+
+.aw-points-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.aw-field-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.64;
+  text-transform: uppercase;
 }
 
 .aw-balance-val {
-  font-size: 26px;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1;
-  letter-spacing: .02em;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-}
-
-.aw-magstripe {
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.12) 80%, transparent);
-  margin: 3px 0 6px;
-}
-
-/* 卡片底部：卡号与速览 */
-.aw-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  z-index: 2;
-  font-size: 11.5px;
-  color: rgba(255,255,255,0.7);
-}
-
-.aw-member-no {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.aw-member-no .aw-label {
-  font-size: 8.5px;
-  letter-spacing: .14em;
-  opacity: 0.6;
+  font-size: 32px;
   font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-.aw-quick-stats {
+.aw-nights-block {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  text-align: right;
 }
 
-.aw-quick-stats b {
-  color: #ffffff;
+.aw-nights-val {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.aw-nights-val small {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.72;
+  margin-left: 3px;
+}
+
+.aw-nights-sub {
+  font-size: 11px;
+  opacity: 0.76;
+}
+
+/* 细线分隔 */
+.aw-divider {
+  position: relative;
+  z-index: 2;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.1) 68%, transparent 100%);
+}
+
+/* 3. 底部凭证信息：会员号 + 有效期 */
+.aw-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+}
+
+.aw-foot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.aw-foot-col.right {
+  align-items: flex-end;
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+.aw-foot-val {
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.94;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aw-foot-val.is-empty {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.56;
 }
 
-.aw-rem {
-  background: rgba(0,0,0,0.3);
-  padding: 2px 6px;
-  border-radius: 5px;
-  border: 1px solid rgba(255,255,255,0.15);
-  font-size: 10.5px;
-}
-
-/* ---- 集团等级专属卡面皮肤 ---- */
-.apple-pass-card.skin-hz-star {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #c5b4e8 0%, #b39ede 55%, #a88ed4 100%);
-  border-color: #9f8bd0;
-}
-.apple-pass-card.skin-hz-silver {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #e3e7f0 0%, #cbd1de 55%, #c0c6d6 100%);
-  border-color: #b7bece;
-}
-.apple-pass-card.skin-hz-gold {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #f5dfa7 0%, #ecc880 52%, #e2b763 100%);
-  border-color: #d9ab5a;
-}
-.apple-pass-card.skin-hz-plat {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #444e66 0%, #353e54 50%, #272e42 100%);
-  border-color: #4a5673;
+/* ---- 官方品牌等级专属卡面皮肤 ---- */
+/* Hilton Honors 希尔顿荣誉客会 */
+.apple-pass-card.skin-hh-member {
+  background:
+    radial-gradient(ellipse 80% 70% at 85% 20%, rgba(68, 199, 244, 0.22) 0%, transparent 58%),
+    linear-gradient(140deg, #104c97 0%, #0b346b 58%, #071e42 100%);
+  border-color: rgba(96, 178, 255, 0.34);
 }
 .apple-pass-card.skin-hh-silver {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #e5e9f2 0%, #cfd5e2 55%, #c2c9d8 100%);
-  border-color: #b8bfd0;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #eef2f7 0%, #d5dce7 52%, #bcc6d6 100%);
+  border-color: #aeb8c9;
 }
 .apple-pass-card.skin-hh-gold {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #f5dca2 0%, #e9c47c 52%, #deb25c 100%);
-  border-color: #d4a655;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #f6e4b5 0%, #e4c078 52%, #cca04e 100%);
+  border-color: #c99a44;
 }
 .apple-pass-card.skin-hh-diamond {
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #484c55 0%, #373b44 50%, #282b32 100%);
-  border-color: #555a66;
+  background:
+    radial-gradient(ellipse 75% 65% at 82% 24%, rgba(147, 197, 253, 0.22) 0%, transparent 56%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 5px),
+    linear-gradient(140deg, #273042 0%, #151b26 55%, #0c1018 100%);
+  border-color: rgba(186, 214, 250, 0.32);
 }
-.apple-pass-card.skin-hh-diamondplus {
-  background: radial-gradient(120% 90% at 78% 30%, rgba(120,150,210,.18) 0%, transparent 55%),
-              repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 4px),
-              linear-gradient(145deg, #22252d 0%, #15181e 55%, #0c0e12 100%);
-  border-color: #3a4152;
+.apple-pass-card.skin-hh-reserve {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 18%, rgba(167, 139, 250, 0.24) 0%, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px),
+    linear-gradient(140deg, #1b1829 0%, #0e0e15 58%, #07070b 100%);
+  border-color: rgba(196, 181, 253, 0.38);
 }
 
-/* 浅色卡面 (is-light)：字体与图标反显深色 */
-.apple-pass-card.is-light .aw-brand-name { color: #221d2b; text-shadow: none; }
-.apple-pass-card.is-light .aw-brand-en { color: rgba(34,29,43,0.6); }
-.apple-pass-card.is-light .aw-tier-pill {
-  background: rgba(255,255,255,0.5);
-  color: #241c08;
-  border-color: rgba(34,29,43,0.25);
+/* 华住会 H Rewards */
+.apple-pass-card.skin-hz-star {
+  background:
+    radial-gradient(ellipse 80% 70% at 82% 22%, rgba(216, 180, 254, 0.26) 0%, transparent 58%),
+    linear-gradient(140deg, #7e65c9 0%, #5e47a8 56%, #453184 100%);
+  border-color: rgba(216, 180, 254, 0.36);
 }
-.apple-pass-card.is-light .aw-logo-chip {
-  background: linear-gradient(135deg,#3a3346,#2a2536);
-  color: #e8e2f0;
+.apple-pass-card.skin-hz-silver {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #eceef6 0%, #d3d7e6 54%, #bcc2d6 100%);
+  border-color: #aeb5ca;
 }
-.apple-pass-card.is-light .aw-contactless { color: rgba(34,29,43,0.45); }
-.apple-pass-card.is-light .aw-balance-label { color: rgba(34,29,43,0.65); }
-.apple-pass-card.is-light .aw-balance-val { color: #1c1824; text-shadow: none; }
-.apple-pass-card.is-light .aw-watermark { color: #1c1824; opacity: 0.05; }
-.apple-pass-card.is-light .aw-magstripe {
-  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.12) 20%, rgba(0,0,0,0.12) 80%, transparent);
+.apple-pass-card.skin-hz-gold {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #f8e5b8 0%, #e9c77f 54%, #d3a755 100%);
+  border-color: #cc9d48;
 }
-.apple-pass-card.is-light .aw-foot { color: rgba(34,29,43,0.7); }
-.apple-pass-card.is-light .aw-quick-stats b { color: #1c1824; }
-.apple-pass-card.is-light .aw-rem {
-  background: rgba(255,255,255,0.5);
-  border-color: rgba(34,29,43,0.2);
+.apple-pass-card.skin-hz-plat {
+  background:
+    radial-gradient(ellipse 75% 65% at 84% 20%, rgba(167, 139, 250, 0.28) 0%, transparent 56%),
+    linear-gradient(140deg, #2b2746 0%, #1c1a30 56%, #121120 100%);
+  border-color: rgba(196, 181, 253, 0.34);
+}
+
+/* Marriott Bonvoy 万豪旅享家 */
+.apple-pass-card.skin-mb-member {
+  background:
+    radial-gradient(ellipse 70% 60% at 88% 20%, rgba(249, 115, 22, 0.16) 0%, transparent 55%),
+    linear-gradient(140deg, #242936 0%, #141720 60%, #0d0f16 100%);
+  border-color: rgba(249, 115, 22, 0.28);
+}
+.apple-pass-card.skin-mb-silver {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #eef1f5 0%, #d4dae3 54%, #bcc4d1 100%);
+  border-color: #adb6c5;
+}
+.apple-pass-card.skin-mb-gold {
+  background: linear-gradient(140deg, #f2dfb3 0%, #d9b66f 55%, #bf9648 100%);
+  border-color: #b78e40;
+}
+.apple-pass-card.skin-mb-platinum {
+  background:
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #4d5564 0%, #303642 56%, #1e222b 100%);
+  border-color: rgba(226, 232, 240, 0.34);
+}
+.apple-pass-card.skin-mb-titanium {
+  background:
+    radial-gradient(ellipse 74% 62% at 84% 20%, rgba(148, 163, 184, 0.22) 0%, transparent 55%),
+    linear-gradient(140deg, #2d3548 0%, #1a202f 58%, #10141e 100%);
+  border-color: rgba(203, 213, 225, 0.3);
+}
+.apple-pass-card.skin-mb-ambassador {
+  background:
+    radial-gradient(ellipse 75% 65% at 84% 18%, rgba(251, 146, 60, 0.18) 0%, transparent 55%),
+    linear-gradient(140deg, #231e1d 0%, #141111 60%, #0b0909 100%);
+  border-color: rgba(214, 178, 128, 0.34);
+}
+
+/* World of Hyatt 凯悦天地 */
+.apple-pass-card.skin-hy-member {
+  background: linear-gradient(140deg, #1d4e66 0%, #123345 58%, #0a1f2b 100%);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+.apple-pass-card.skin-hy-discoverist {
+  background:
+    radial-gradient(ellipse 74% 62% at 84% 22%, rgba(45, 212, 191, 0.18) 0%, transparent 56%),
+    linear-gradient(140deg, #145c6e 0%, #0d3e4c 58%, #082832 100%);
+  border-color: rgba(94, 234, 212, 0.28);
+}
+.apple-pass-card.skin-hy-explorist {
+  background:
+    radial-gradient(ellipse 72% 62% at 84% 20%, rgba(167, 139, 250, 0.22) 0%, transparent 55%),
+    linear-gradient(140deg, #2e294e 0%, #1d1a35 58%, #110f22 100%);
+  border-color: rgba(196, 181, 253, 0.3);
+}
+.apple-pass-card.skin-hy-globalist {
+  background:
+    radial-gradient(ellipse 72% 62% at 84% 20%, rgba(214, 178, 94, 0.22) 0%, transparent 55%),
+    linear-gradient(140deg, #1d2026 0%, #111317 60%, #090a0d 100%);
+  border-color: rgba(214, 178, 94, 0.38);
+}
+
+/* IHG One Rewards 洲际优悦会 */
+.apple-pass-card.skin-ihg-club {
+  background: linear-gradient(140deg, #1f3354 0%, #132138 60%, #0b1424 100%);
+  border-color: rgba(251, 146, 60, 0.28);
+}
+.apple-pass-card.skin-ihg-silver {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #eaedf3 0%, #cfd6e2 55%, #b7c0d0 100%);
+  border-color: #a9b4c6;
+}
+.apple-pass-card.skin-ihg-gold {
+  background: linear-gradient(140deg, #f4dfae 0%, #dfb86f 55%, #c59746 100%);
+  border-color: #bc8e3d;
+}
+.apple-pass-card.skin-ihg-platinum {
+  background: linear-gradient(140deg, #32394a 0%, #1f2430 60%, #12151d 100%);
+  border-color: rgba(251, 146, 60, 0.3);
+}
+.apple-pass-card.skin-ihg-diamond {
+  background:
+    radial-gradient(ellipse 74% 64% at 85% 22%, rgba(244, 63, 94, 0.2) 0%, transparent 56%),
+    linear-gradient(140deg, #211f2c 0%, #121118 60%, #0a090d 100%);
+  border-color: rgba(253, 186, 116, 0.34);
+}
+
+/* ALL Accor 雅高心悦界 */
+.apple-pass-card.skin-ac-classic {
+  background: linear-gradient(140deg, #192d5e 0%, #0f1d3f 60%, #091126 100%);
+  border-color: rgba(147, 197, 253, 0.28);
+}
+.apple-pass-card.skin-ac-silver {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #ebeff5 0%, #d2d9e5 55%, #bac3d4 100%);
+  border-color: #aab4c6;
+}
+.apple-pass-card.skin-ac-gold {
+  background: linear-gradient(140deg, #f3e2b7 0%, #dec07d 55%, #c49e52 100%);
+  border-color: #b89146;
+}
+.apple-pass-card.skin-ac-elite {
+  background:
+    radial-gradient(ellipse 72% 62% at 84% 20%, rgba(214, 178, 94, 0.2) 0%, transparent 55%),
+    linear-gradient(140deg, #1c2238 0%, #101424 60%, #080b14 100%);
+  border-color: rgba(214, 178, 94, 0.34);
+}
+
+/* 自定义卡面 */
+.apple-pass-card.skin-custom {
+  background:
+    radial-gradient(ellipse 75% 65% at 85% 20%, color-mix(in srgb, var(--tint) 38%, transparent) 0%, transparent 58%),
+    linear-gradient(140deg, color-mix(in srgb, var(--tint) 58%, #0d111a) 0%, #0d111a 100%);
+  border-color: color-mix(in srgb, var(--tint) 48%, rgba(255, 255, 255, 0.16));
+}
+
+/* 浅色金属卡面 (is-light)：深色文字保证高对比度 */
+.apple-pass-card.is-light {
+  color: #1c1926;
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.apple-pass-card.is-light .aw-artwork {
+  color: #1c1926;
+}
+.apple-pass-card.is-light .aw-tier-badge {
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(28, 25, 38, 0.18);
+  color: #1c1926;
+}
+.apple-pass-card.is-light .aw-monogram-badge {
+  background: rgba(28, 25, 38, 0.1);
+  border-color: rgba(28, 25, 38, 0.18);
+}
+.apple-pass-card.is-light .aw-divider {
+  background: linear-gradient(90deg, rgba(28, 25, 38, 0.2) 0%, rgba(28, 25, 38, 0.08) 68%, transparent 100%);
+}
+.apple-pass-card.is-light .aw-specular {
+  background:
+    radial-gradient(ellipse 68% 60% at 88% 8%, rgba(255, 255, 255, 0.45) 0%, transparent 62%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%);
+}
+
+@media (max-width: 480px) {
+  .apple-pass-card {
+    height: 212px;
+    padding: 16px 18px 14px;
+  }
+  .aw-balance-val {
+    font-size: 27px;
+  }
+  .aw-wordmark-serif {
+    font-size: 18px;
+  }
+  .aw-wordmark-bold {
+    font-size: 16px;
+  }
+  .aw-wordmark-sub {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
 }
 
 /* ============ 聚焦抽发展开视图与 Apple Pass Sheet ============ */
@@ -713,6 +946,719 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
 .aw-active-hint {
   color: var(--gold);
   font-weight: 500;
+}
+
+/* ============ 实物化展示台、3D 翻转卡片与沉浸赏析灯光台 ============ */
+.aw-physical-stage {
+  position: relative;
+  border-radius: 26px;
+  padding: 36px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 40%, color-mix(in srgb, var(--tint) 20%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 86%, var(--ink)) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -18px 36px -22px rgba(0, 0, 0, 0.4),
+    0 18px 40px -18px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] .aw-physical-stage {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 40%, color-mix(in srgb, var(--tint) 14%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 72%, #ffffff) 0%, var(--surface) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -18px 32px -24px rgba(15, 23, 42, 0.16),
+    0 14px 32px -18px rgba(15, 23, 42, 0.16);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .aw-physical-stage {
+    background:
+      radial-gradient(ellipse 72% 58% at 50% 40%, color-mix(in srgb, var(--tint) 14%, transparent) 0%, transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 72%, #ffffff) 0%, var(--surface) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -18px 32px -24px rgba(15, 23, 42, 0.16),
+      0 14px 32px -18px rgba(15, 23, 42, 0.16);
+  }
+}
+
+/* 3D 透视舞台（禁止 overflow: hidden，以免 Chromium 拍平 preserve-3d） */
+.aw-3d-scene {
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 50%;
+  --py: 50%;
+  --sx: 0px;
+  --sy: 0px;
+  --glare-op: 0;
+  position: relative;
+  width: 100%;
+  perspective: 1320px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.aw-3d-scene.aw-size-stage {
+  max-width: 476px;
+}
+
+.aw-3d-scene.aw-size-lightbox {
+  max-width: 560px;
+  perspective: 1480px;
+}
+
+.aw-3d-scene:focus-visible .aw-tilt-rig {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+/* 入场动效放在独立外层，避免 animation-fill-mode 锁死 .aw-tilt-rig 的实时 transform */
+.aw-stage-entrance {
+  animation: aw-physical-arrive 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aw-physical-arrive {
+  0% {
+    opacity: 0.35;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.aw-tilt-rig {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.aw-flip-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.aw-3d-scene.is-flipped .aw-flip-body {
+  transform: rotateY(180deg);
+}
+
+/* 实体金属卡芯：翻转过 90° 时可见厚度边缘 */
+.aw-card-core {
+  position: absolute;
+  inset: 1px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #5d6678 0%, #1c222d 42%, #7d8699 72%, #242b38 100%);
+  transform: translateZ(0px);
+  pointer-events: none;
+}
+
+/* 正反两面：严格背面剔除与 3D 层距 */
+.apple-pass-card.aw-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 22px 26px 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-pass-card.aw-face-front {
+  transform: rotateY(0deg) translateZ(1.5px);
+}
+
+.apple-pass-card.aw-face-back {
+  transform: rotateY(180deg) translateZ(1.5px);
+  padding: 0;
+  justify-content: flex-start;
+}
+
+/* 防止基础 .apple-pass-card:active 覆盖 3D transform */
+.apple-pass-card.aw-face:active,
+.apple-pass-card.aw-face-front:active {
+  transform: rotateY(0deg) translateZ(1.5px);
+}
+
+.apple-pass-card.aw-face-back:active {
+  transform: rotateY(180deg) translateZ(1.5px);
+}
+
+/* 关闭正背面内的 backdrop-filter，避免 Chromium 拍平 preserve-3d 导致背面透穿 */
+.aw-face .aw-tier-badge {
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.14);
+}
+.aw-face.is-light .aw-tier-badge {
+  background: rgba(255, 255, 255, 0.68);
+}
+
+/* 拉丝金属微纹 */
+.aw-metal-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.022) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 7px
+    );
+  opacity: 0.7;
+}
+
+.aw-face.is-light .aw-metal-grain {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.028) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.2) 0 1px,
+      transparent 1px 7px
+    );
+  opacity: 0.85;
+}
+
+/* 随鼠标移动的实时金属反光层 */
+.aw-dynamic-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--glare-op);
+  background: radial-gradient(
+    ellipse 64% 68% at var(--px) var(--py),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.1) 34%,
+    transparent 68%
+  );
+  mix-blend-mode: overlay;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aw-face.is-light .aw-dynamic-glare {
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    ellipse 64% 68% at var(--px) var(--py),
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.24) 38%,
+    transparent 70%
+  );
+}
+
+/* 背面横向镜像光源 X，确保翻到背面后光斑方向依然符合物理光照 */
+.aw-dynamic-glare.aw-glare-back {
+  background: radial-gradient(
+    ellipse 64% 68% at calc(100% - var(--px)) var(--py),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 36%,
+    transparent 68%
+  );
+}
+
+/* 动态接地投影 */
+.aw-floor-shadow {
+  position: relative;
+  width: 82%;
+  height: 22px;
+  margin: 12px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(2, 6, 18, 0.56) 0%,
+    rgba(2, 6, 18, 0.22) 48%,
+    transparent 76%
+  );
+  transform: translate3d(var(--sx), var(--sy), 0) scaleX(1);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.aw-3d-scene.is-flipped .aw-floor-shadow {
+  transform: translate3d(var(--sx), var(--sy), 0) scaleX(0.94);
+}
+
+.aw-size-lightbox .aw-floor-shadow {
+  height: 28px;
+  margin-top: 22px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.26) 52%,
+    transparent 78%
+  );
+}
+
+/* ---- 实体卡背面布局 ---- */
+.aw-magstripe {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 18%;
+  min-height: 36px;
+  margin-top: 7%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(180deg, #0b0d12 0%, #1c202a 38%, #0e1118 68%, #080a0e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.aw-back-mid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px 0;
+}
+
+.aw-back-info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aw-back-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.aw-back-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+
+.aw-back-val {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aw-back-val.is-empty {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.62;
+}
+
+.aw-back-val-sm {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 全息虹彩防伪贴标 */
+.aw-holo-seal {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.aw-holo-foil {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 120deg at 50% 50%,
+    #e2e8f0,
+    #93c5fd,
+    #c4b5fd,
+    #f9a8d4,
+    #fde68a,
+    #86efac,
+    #93c5fd,
+    #e2e8f0
+  );
+  background-position: calc(100% - var(--px)) var(--py);
+  transform: rotate(calc(var(--ry) * 4));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.92;
+}
+
+.aw-holo-ring {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(15, 23, 42, 0.36);
+  pointer-events: none;
+}
+
+.aw-holo-mark {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(15, 23, 42, 0.86);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* 白底入住核验条形码窗口 */
+.aw-barcode-panel {
+  position: relative;
+  z-index: 2;
+  margin: auto 24px 0;
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+.aw-barcode-svg {
+  width: 100%;
+  height: 34px;
+  display: block;
+}
+
+.aw-barcode-caption {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #334155;
+  line-height: 1;
+}
+
+.aw-back-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 24px 14px;
+  font-size: 10.5px;
+  opacity: 0.72;
+}
+
+.aw-back-concierge {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aw-back-nights {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+/* 展台底部控制栏 */
+.aw-stage-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.aw-stage-cue {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.aw-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aw-stage-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid var(--line-strong);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aw-stage-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+/* ---- 全屏沉浸赏析灯光台（Portal）---- */
+.aw-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 9, 16, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: fade-in 220ms ease both;
+}
+
+.aw-lightbox-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 48%,
+    color-mix(in srgb, var(--tint) 30%, transparent) 0%,
+    rgba(6, 9, 16, 0) 56%
+  );
+}
+
+.aw-lightbox-close {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 92;
+  width: 42px;
+  height: 42px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aw-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.aw-lightbox-inner {
+  position: relative;
+  z-index: 91;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.aw-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.aw-lightbox-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aw-lightbox-flip-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.aw-lightbox-hint {
+  font-size: 12.5px;
+  color: rgba(248, 250, 252, 0.68);
+}
+
+@media (max-width: 480px) {
+  .aw-physical-stage {
+    padding: 24px 14px 14px;
+    border-radius: 22px;
+    gap: 14px;
+  }
+  .apple-pass-card.aw-face {
+    padding: 15px 16px 13px;
+    border-radius: 16px;
+  }
+  .apple-pass-card.aw-face-back {
+    padding: 0;
+  }
+  .aw-card-core {
+    border-radius: 16px;
+  }
+  .aw-face .aw-balance-val {
+    font-size: 24px;
+  }
+  .aw-face .aw-nights-val {
+    font-size: 17px;
+  }
+  .aw-face .aw-mid {
+    padding-bottom: 8px;
+  }
+  .aw-face .aw-foot {
+    padding-top: 7px;
+  }
+  .aw-magstripe {
+    min-height: 28px;
+    margin-top: 5.5%;
+  }
+  .aw-back-mid {
+    padding: 9px 15px 0;
+    gap: 10px;
+  }
+  .aw-back-info {
+    gap: 5px;
+  }
+  .aw-back-meta-row {
+    gap: 12px;
+  }
+  .aw-back-val {
+    font-size: 12.5px;
+  }
+  .aw-back-val-sm {
+    font-size: 11px;
+  }
+  .aw-holo-seal {
+    width: 42px;
+    height: 42px;
+  }
+  .aw-holo-mark {
+    font-size: 9px;
+  }
+  .aw-barcode-panel {
+    margin: auto 15px 0;
+    padding: 5px 9px 4px;
+  }
+  .aw-barcode-svg {
+    height: 26px;
+  }
+  .aw-barcode-caption {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .aw-back-foot {
+    padding: 6px 15px 9px;
+    font-size: 9.5px;
+  }
+  .aw-stage-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .aw-stage-actions {
+    width: 100%;
+  }
+  .aw-stage-action {
+    flex: 1;
+    justify-content: center;
+  }
+  .aw-lightbox {
+    padding: 16px;
+  }
+  .aw-lightbox-close {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-stage-entrance,
+  .aw-specular,
+  .aw-lightbox {
+    animation: none !important;
+  }
+  .aw-tilt-rig {
+    transform: none !important;
+    transition: none !important;
+  }
+  .aw-flip-body {
+    transition-duration: 180ms;
+  }
+  .aw-holo-foil {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Apple Pass 详情卡片 (Inset Grouped，优雅平滑展开) */
@@ -1056,13 +2002,20 @@ button.filter-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2
 }
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font-size:17px}
+.drawer-head button{
+  width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:background-color 160ms cubic-bezier(.22,1,.36,1),color 160ms cubic-bezier(.22,1,.36,1);
+}
+.drawer-head button:hover{background:var(--surface-2);color:var(--text)}
 .drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
-.drawer-foot{display:flex;gap:10px;justify-content:flex-end;padding:16px 24px;border-top:1px solid var(--line)}
+.drawer-foot{display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:16px 24px;border-top:1px solid var(--line)}
+.field{min-width:0}
 .field label{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-bottom:5px}
 .derived-tier{font-size:13px;color:var(--text);padding:9px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px}
 .derived-tier b{color:var(--brass)}
 .field .hint{font-size:11px;color:var(--faint);margin-top:4px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert-remove-btn{width:42px;height:42px;padding:0;flex-shrink:0}
 .geo-status{font-size:11.5px;margin-top:4px}
 .geo-status.ok{color:var(--good)}
 .geo-status.fail{color:var(--warn)}
@@ -1593,7 +2546,7 @@ dialog.paste-dialog{max-width:520px;width:calc(100vw - 32px);padding:22px 24px}
 .nav-more-btn{display:none}
 
 /* ============ 动效系统 ============ */
-@keyframes page-enter{from{opacity:.85;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes page-enter{from{opacity:.88}to{opacity:1}}
 @keyframes card-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes list-item-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes drawer-enter{from{opacity:.6;transform:translateX(32px)}to{opacity:1;transform:none}}

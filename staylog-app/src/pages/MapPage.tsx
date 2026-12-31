@@ -35,6 +35,10 @@ const CHINA_ZOOM = 4.5;
 const GROUP_HEX: Record<LoyaltyGroup, string> = {
   hilton: "#4b86e8",
   huazhu: "#e6814e",
+  marriott: "#e0635a",
+  hyatt: "#34b8a8",
+  ihg: "#d98c3a",
+  accor: "#9b85e8",
   other: "#d6b25e",
 };
 const BRASS = "#d6b25e";
@@ -172,6 +176,11 @@ export default function MapPage() {
   const unlocatedCount = useMemo(() => cities.filter((c) => c.lat == null).length, [cities]);
   const travelKm = useMemo(() => totalTravelKm(cities), [cities]);
   const countryCount = useMemo(() => new Set(stays.map((s) => s.country)).size, [stays]);
+  const legendGroups = useMemo(() => {
+    const present = new Set<LoyaltyGroup>(stays.map((s) => s.group));
+    const ordered = (Object.keys(GROUP_META) as LoyaltyGroup[]).filter((g) => present.has(g));
+    return ordered.length > 0 ? ordered : (Object.keys(GROUP_META) as LoyaltyGroup[]);
+  }, [stays]);
 
   function project(lng: number, lat: number): [number, number] {
     return wgs84ToGcj02(lng, lat);
@@ -446,7 +455,7 @@ export default function MapPage() {
             {legendOpen && (
               <GlassCard live surface="frosted" tintAmount="default" className="rounded-[18px] p-3.5">
                 <div className="map-legend-card">
-                  {(["hilton", "huazhu", "other"] as LoyaltyGroup[]).map((g) => (
+                  {legendGroups.map((g) => (
                     <span key={g}>
                       <i style={{ background: GROUP_HEX[g] }} />
                       {GROUP_META[g].short}

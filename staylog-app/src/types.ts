@@ -1,4 +1,11 @@
-export type LoyaltyGroup = "hilton" | "huazhu" | "other";
+export type LoyaltyGroup =
+  | "hilton"
+  | "huazhu"
+  | "marriott"
+  | "hyatt"
+  | "ihg"
+  | "accor"
+  | "other";
 
 export interface Stay {
   id: string;
@@ -67,6 +74,10 @@ export const GROUP_META: Record<
 > = {
   hilton: { name: "希尔顿荣誉客会", short: "希尔顿", en: "HILTON HONORS", cssVar: "--hilton", className: "b-hilton" },
   huazhu: { name: "华住会", short: "华住", en: "H REWARDS", cssVar: "--huazhu", className: "b-huazhu" },
+  marriott: { name: "万豪旅享家", short: "万豪", en: "MARRIOTT BONVOY", cssVar: "--marriott", className: "b-marriott" },
+  hyatt: { name: "凯悦天地", short: "凯悦", en: "WORLD OF HYATT", cssVar: "--hyatt", className: "b-hyatt" },
+  ihg: { name: "洲际优悦会", short: "洲际", en: "IHG ONE REWARDS", cssVar: "--ihg", className: "b-ihg" },
+  accor: { name: "雅高心悦界", short: "雅高", en: "ALL ACCOR", cssVar: "--accor", className: "b-accor" },
   other: { name: "其他集团", short: "其他", en: "OTHER", cssVar: "--other", className: "b-other" },
 };
 
@@ -74,6 +85,10 @@ export const GROUP_META: Record<
 export const GROUP_BRANDS: Record<LoyaltyGroup, string[]> = {
   hilton: ["希尔顿", "康莱德", "华尔道夫", "希尔顿逸林", "希尔顿花园", "汉普顿", "嘉悦里", "LXR"],
   huazhu: ["禧玥", "花间堂", "美爵", "美居", "诺富特", "施柏阁", "全季", "桔子水晶", "桔子", "漫心", "宜必思", "星程", "汉庭", "怡莱", "海友", "你好", "CitiGO", "Steigenberger", "Zleep"],
+  marriott: ["万豪", "JW万豪", "丽思卡尔顿", "瑞吉", "W酒店", "艾迪逊", "豪华精选", "喜来登", "威斯汀", "艾美", "万丽", "傲途格精选", "万怡", "万枫", "福朋喜来登", "MOXY", "源宿", "雅乐轩"],
+  hyatt: ["凯悦", "柏悦", "君悦", "安达仕", "阿丽拉", "凯悦尚萃", "凯悦臻选", "凯悦嘉轩", "凯悦嘉寓", "逸扉"],
+  ihg: ["洲际", "丽晶", "金普顿", "六善", "英迪格", "华邑", "皇冠假日", "假日酒店", "智选假日", "逸衡", "voco"],
+  accor: ["雅高", "莱佛士", "费尔蒙", "索菲特", "悦榕庄", "瑞士酒店", "瑞享", "铂尔曼", "美憬阁", "诺富特", "美居", "美爵", "宜必思"],
   other: [],
 };
 
@@ -105,6 +120,33 @@ export const GROUP_TIERS: Record<LoyaltyGroup, TierDef[]> = {
     { name: "银会员", en: "Silver", nights: 3 },
     { name: "金会员", en: "Gold", nights: 5 },
     { name: "铂金会员", en: "Platinum", nights: 30 },
+  ],
+  marriott: [
+    { name: "会员", en: "Member", nights: 0 },
+    { name: "银卡", en: "Silver", nights: 10 },
+    { name: "金卡", en: "Gold", nights: 25 },
+    { name: "白金卡", en: "Platinum", nights: 50 },
+    { name: "钛金卡", en: "Titanium", nights: 75 },
+    { name: "大使卡", en: "Ambassador", nights: 100 },
+  ],
+  hyatt: [
+    { name: "会员", en: "Member", nights: 0 },
+    { name: "探索者", en: "Discoverist", nights: 10 },
+    { name: "冒险家", en: "Explorist", nights: 30 },
+    { name: "环球客", en: "Globalist", nights: 60 },
+  ],
+  ihg: [
+    { name: "俱乐部", en: "Club", nights: 0 },
+    { name: "银卡", en: "Silver", nights: 10 },
+    { name: "金卡", en: "Gold", nights: 20 },
+    { name: "白金卡", en: "Platinum", nights: 40 },
+    { name: "钻石卡", en: "Diamond", nights: 70 },
+  ],
+  accor: [
+    { name: "经典卡", en: "Classic", nights: 0 },
+    { name: "银卡", en: "Silver", nights: 10 },
+    { name: "金卡", en: "Gold", nights: 30 },
+    { name: "白金卡", en: "Platinum", nights: 60 },
   ],
   other: [],
 };

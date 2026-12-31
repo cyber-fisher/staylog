@@ -260,3 +260,25 @@ export function IconCheck(p: IconProps) {
   );
 }
 
+export function IconFlip(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M3 12a9 9 0 0 1 15.2-6.5L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-15.2 6.5L3 16" />
+      <path d="M3 21v-5h5" />
+    </svg>
+  );
+}
+
+export function IconMaximize(p: IconProps) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M15 3h6v6" />
+      <path d="M9 21H3v-6" />
+      <path d="M21 3l-7 7" />
+      <path d="M3 21l7-7" />
+    </svg>
+  );
+}
+

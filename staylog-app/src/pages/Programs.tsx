@@ -4,6 +4,7 @@ import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { useStaylog } from "../store/staylog";
 import WalletCard from "../components/WalletCard";
 import ConfirmDialog from "../components/ConfirmDialog";
+import { toast } from "../components/Toast";
 import type { LoyaltyGroup, Membership } from "../types";
 import { GROUP_META, GROUP_TIERS } from "../types";
 import { nextTier } from "../lib/stats";
@@ -87,7 +88,7 @@ export default function Programs() {
           <h1 className="serif">常旅客计划</h1>
           <div className="sub">
             {activeMembership ? (
-              <span className="aw-active-hint">正在查看 {activeMembership.group === "other" ? activeMembership.customName || "会籍" : GROUP_META[activeMembership.group]?.name} · 点击完成收起</span>
+              <span className="aw-active-hint">正在预览 {activeMembership.group === "other" ? activeMembership.customName || "会籍" : GROUP_META[activeMembership.group]?.name} 实体会籍卡 · 点击卡片可翻转背面</span>
             ) : (
               "定级进度由住宿记录自动累计，赠晚可手动补偿"
             )}
@@ -130,7 +131,7 @@ export default function Programs() {
       {memberships.length === 0 ? (
         <div className="card empty">
           <h2 className="serif">还没有添加常旅客计划</h2>
-          <p>添加希尔顿、华住等会籍后，每次录入住宿都会自动累计定级进度。</p>
+          <p>添加希尔顿、华住、万豪、凯悦、洲际、雅高等会籍后，每次录入住宿都会自动累计定级进度。</p>
           <div className="row">
             <GlassButton
               material="tinted"
@@ -233,7 +234,15 @@ export default function Programs() {
       {formOpen && (
         <>
           <div className="drawer-mask" onClick={() => setFormOpen(false)} />
-          <form className="drawer" onSubmit={(e) => { e.preventDefault(); upsertMembership(form); setFormOpen(false); }}>
+          <form
+            className="drawer"
+            onSubmit={(e) => {
+              e.preventDefault();
+              upsertMembership(form);
+              setFormOpen(false);
+              toast(editing ? "已保存会籍修改" : "已添加常旅客计划");
+            }}
+          >
             <div className="drawer-head">
               <h2>{editing ? "编辑会籍" : "添加常旅客计划"}</h2>
               <button type="button" onClick={() => setFormOpen(false)} aria-label="关闭"><IconX /></button>
@@ -256,7 +265,7 @@ export default function Programs() {
                   <div className="field">
                     <label htmlFor="m-custom">集团名称</label>
                     <input id="m-custom" required value={form.customName || ""}
-                      onChange={(e) => set("customName", e.target.value)} placeholder="雅高心悦界" />
+                      onChange={(e) => set("customName", e.target.value)} placeholder="例如：亚朵星球 / 香格里拉会" />
                   </div>
                   <div className="field">
                     <label htmlFor="m-color">主题色</label>
@@ -276,7 +285,7 @@ export default function Programs() {
                       )}
                       {GROUP_TIERS[form.group].map((t) => (
                         <option key={t.name} value={t.name}>
-                          {t.en ? `${t.name} ${t.en}` : t.name}{t.nights > 0 ? ` · ${t.nights} 晚` : ""}
+                          {t.en ? `${t.name} ${t.en}` : t.name}{t.nights > 0 ? ` (${t.nights}晚)` : ""}
                         </option>
                       ))}
                     </select>
@@ -353,9 +362,9 @@ export default function Programs() {
                           next[i] = { ...next[i], expiry: e.target.value };
                           set("certificates", next);
                         }} />
-                      <button type="button" className="btn" aria-label="移除此券"
+                      <button type="button" className="btn cert-remove-btn" aria-label="移除此券"
                         onClick={() => set("certificates", form.certificates.filter((_, j) => j !== i))}>
-                        <IconX width={12} height={12} />
+                        <IconX width={14} height={14} />
                       </button>
                     </div>
                   </div>
@@ -367,8 +376,23 @@ export default function Programs() {
               </div>
             </div>
             <div className="drawer-foot">
-              <button type="button" className="btn" onClick={() => setFormOpen(false)}>取消</button>
-              <button type="submit" className="btn btn-primary">保存</button>
+              <GlassButton
+                type="button"
+                material="tinted"
+                size="md"
+                className="border border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--text)]"
+                onClick={() => setFormOpen(false)}
+              >
+                取消
+              </GlassButton>
+              <GlassButton
+                type="submit"
+                material="tinted"
+                size="md"
+                className="bg-[var(--btn-bg)] font-semibold text-[var(--btn-fg)]"
+              >
+                保存
+              </GlassButton>
             </div>
           </form>
         </>

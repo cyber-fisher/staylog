@@ -170,7 +170,7 @@ export function computeAchievements(stays: Stay[], memberships: Membership[]): A
   const hasTier = (kw: string) => tiers.some((t) => t.includes(kw));
   list.push(
     { id: "tier-gold", name: "金卡在手", en: "GOLD STATUS", desc: "任一集团达到金卡等级", tier: "silver", unlocked: hasTier("金") },
-    { id: "tier-plat", name: "铂金会员", en: "PLATINUM", desc: "任一集团达到铂金等级", tier: "gold", unlocked: hasTier("铂金") },
+    { id: "tier-plat", name: "铂金会员", en: "PLATINUM", desc: "任一集团达到铂金/白金等级", tier: "gold", unlocked: hasTier("铂金") || hasTier("白金") },
     { id: "tier-diamond", name: "钻石会员", en: "DIAMOND", desc: "任一集团达到钻石等级", tier: "gold", unlocked: hasTier("钻石") }
   );
 

@@ -8,6 +8,9 @@ import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <style href="staylog-layers" precedence="layers">
+      {"@layer ui-sdk, properties, theme, base, components, utilities;"}
+    </style>
     <BrowserRouter>
       <App />
     </BrowserRouter>
